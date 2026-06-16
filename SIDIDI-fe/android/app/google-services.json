@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "552886725063",
+    "project_id": "sididi-menupintar",
+    "storage_bucket": "sididi-menupintar.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:552886725063:android:c2c36f8f71f7afd6cfd1e2",
+        "android_client_info": {
+          "package_name": "id.sididi.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATx69xQPbkVKi01txDgehQtVZUoAaWQsE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

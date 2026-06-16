@@ -1,0 +1,39 @@
+{
+  "functions": {
+    "source": "SIDIDI-be/functions",
+    "codebase": "sididi-be",
+    "runtime": "nodejs22",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      ".env",
+      ".env.*",
+      "serviceAccountKey.json",
+      "*.local"
+    ],
+    "predeploy": [
+      "npm --prefix \"$RESOURCE_DIR\" test -- --runInBand"
+    ]
+  },
+  "firestore": {
+    "rules": "SIDIDI-be/functions/firestore.rules",
+    "indexes": "SIDIDI-be/functions/firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "SIDIDI-be/functions/storage.rules"
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  }
+}

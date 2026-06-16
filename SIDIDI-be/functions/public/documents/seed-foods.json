@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Nasi putih",
+    "category": "makanan_pokok",
+    "servingLabel": "1 centong",
+    "servingSize": 100,
+    "servingUnit": "gram",
+    "caloriesKcal": 175,
+    "sodiumMg": 4,
+    "sugarGram": 0
+  },
+  {
+    "name": "Ikan pallumara",
+    "category": "lauk",
+    "servingLabel": "1 porsi lauk",
+    "servingSize": 150,
+    "servingUnit": "gram",
+    "caloriesKcal": 180,
+    "sodiumMg": 168,
+    "sugarGram": 1
+  },
+  {
+    "name": "Tumis kangkung",
+    "category": "sayur",
+    "servingLabel": "1 piring kecil",
+    "servingSize": 100,
+    "servingUnit": "gram",
+    "caloriesKcal": 95,
+    "sodiumMg": 112,
+    "sugarGram": 2
+  },
+  {
+    "name": "Sup ikan kuah bening",
+    "category": "lauk",
+    "servingLabel": "1 mangkuk",
+    "servingSize": 250,
+    "servingUnit": "ml",
+    "caloriesKcal": 160,
+    "sodiumMg": 152,
+    "sugarGram": 1
+  },
+  {
+    "name": "Pisang",
+    "category": "buah",
+    "servingLabel": "1 buah sedang",
+    "servingSize": 120,
+    "servingUnit": "gram",
+    "caloriesKcal": 105,
+    "sodiumMg": 4,
+    "sugarGram": 14
+  },
+  {
+    "name": "Tahu kukus",
+    "category": "lauk",
+    "servingLabel": "2 potong",
+    "servingSize": 100,
+    "servingUnit": "gram",
+    "caloriesKcal": 120,
+    "sodiumMg": 48,
+    "sugarGram": 1
+  },
+  {
+    "name": "Sayur bening",
+    "category": "sayur",
+    "servingLabel": "1 mangkuk",
+    "servingSize": 250,
+    "servingUnit": "ml",
+    "caloriesKcal": 70,
+    "sodiumMg": 80,
+    "sugarGram": 2
+  },
+  {
+    "name": "Ayam goreng",
+    "category": "lauk",
+    "servingLabel": "1 potong sedang",
+    "servingSize": 120,
+    "servingUnit": "gram",
+    "caloriesKcal": 260,
+    "sodiumMg": 240,
+    "sugarGram": 0
+  }
+]

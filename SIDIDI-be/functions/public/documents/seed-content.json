@@ -1,0 +1,118 @@
+{
+  "foods": [
+    {
+      "name": "Ikan goreng",
+      "category": "lauk",
+      "servingLabel": "1 potong sedang",
+      "servingSize": 120,
+      "servingUnit": "gram",
+      "caloriesKcal": 220,
+      "sodiumMg": 220,
+      "sugarGram": 0
+    },
+    {
+      "name": "Bubur manado",
+      "category": "makanan_pokok",
+      "servingLabel": "1 mangkuk sedang",
+      "servingSize": 300,
+      "servingUnit": "gram",
+      "caloriesKcal": 230,
+      "sodiumMg": 140,
+      "sugarGram": 3
+    },
+    {
+      "name": "Ayam goreng",
+      "category": "lauk",
+      "servingLabel": "1 potong sedang",
+      "servingSize": 120,
+      "servingUnit": "gram",
+      "caloriesKcal": 260,
+      "sodiumMg": 240,
+      "sugarGram": 0
+    }
+  ],
+  "recipes": [
+    {
+      "title": "Ikan pallumara + tumis kangkung",
+      "description": "Kuah bening dan sedikit minyak.",
+      "imageFile": "ikan-pallumara-kangkung.png",
+      "tags": ["Aman", "Rendah garam"],
+      "mealCategories": ["makan_siang"],
+      "ingredients": ["1 potong ikan segar", "1 ikat kangkung", "Tomat, kunyit, dan bawang putih", "Jeruk nipis dan 1/4 sdt garam"],
+      "instructions": ["Lumuri ikan dengan jeruk nipis lalu diamkan 10 menit.", "Rebus ikan bersama kunyit, tomat, dan bawang putih.", "Tumis kangkung cepat dengan sedikit minyak.", "Sajikan tanpa menambah penyedap rasa."],
+      "caloriesKcal": 365,
+      "sodiumMg": 168,
+      "sugarGram": 3
+    },
+    {
+      "title": "Sup ikan + tahu kukus",
+      "description": "Protein ringan rendah natrium.",
+      "imageFile": "sup-ikan-tahu-kukus.png",
+      "tags": ["Rendah garam", "Protein"],
+      "mealCategories": ["makan_siang", "makan_malam"],
+      "ingredients": ["1 potong ikan", "2 potong tahu putih", "Wortel, daun bawang, dan tomat", "Jahe, lada, dan sedikit garam"],
+      "instructions": ["Kukus tahu selama 10 menit.", "Rebus ikan, jahe, dan sayuran hingga matang.", "Tambahkan lada dan sedikit garam.", "Sajikan sup bersama tahu kukus."],
+      "caloriesKcal": 310,
+      "sodiumMg": 136,
+      "sugarGram": 2
+    },
+    {
+      "title": "Pecel sayur bumbu kacang",
+      "description": "Sayuran segar tinggi serat.",
+      "imageFile": "pecel-sayur.png",
+      "tags": ["Tinggi serat", "Sayur"],
+      "mealCategories": ["makan_siang"],
+      "ingredients": ["Kangkung, tauge, dan kacang panjang", "2 sdm kacang tanah sangrai", "Cabai, bawang putih, dan jeruk limau", "Air hangat dan sedikit gula merah"],
+      "instructions": ["Rebus sayuran sebentar agar tetap renyah.", "Haluskan kacang dan seluruh bumbu.", "Encerkan bumbu menggunakan air hangat.", "Siramkan secukupnya pada sayuran."],
+      "caloriesKcal": 290,
+      "sodiumMg": 112,
+      "sugarGram": 5
+    }
+  ],
+  "recommendations": [
+    {
+      "title": "Pilih lauk rendah garam hari ini",
+      "description": "Utamakan ikan segar, tahu kukus, atau tempe tanpa banyak penyedap.",
+      "mealCategory": "makan_siang",
+      "items": [{"label": "Ikan segar"}, {"label": "Tahu kukus"}, {"label": "Sayur bening"}]
+    },
+    {
+      "title": "Lengkapi piring dengan sayur",
+      "description": "Tambahkan satu porsi sayur berwarna untuk membantu memenuhi serat dan kalium.",
+      "mealCategory": "makan_malam",
+      "items": [{"label": "Kangkung"}, {"label": "Bayam"}, {"label": "Wortel"}]
+    }
+  ],
+  "educations": [
+    {
+      "title": "Kenali garam tersembunyi",
+      "excerpt": "Saus, makanan instan, dan ikan asin dapat menaikkan asupan natrium.",
+      "content": "Garam tidak hanya berasal dari garam dapur. Saus kemasan, penyedap, makanan instan, ikan asin, dan makanan olahan juga mengandung natrium tinggi. Periksa label kemasan, pilih bahan segar, dan gunakan rempah untuk memperkuat rasa.",
+      "category": "Asupan Garam"
+    },
+    {
+      "title": "Batasi garam harian",
+      "excerpt": "Gunakan rempah, jeruk nipis, dan bawang untuk memperkaya rasa.",
+      "content": "Mengurangi garam dapat dilakukan perlahan. Kurangi penyedap, cicipi makanan sebelum menambahkan garam, dan gunakan bawang, kunyit, lada, jeruk nipis, atau daun aromatik sebagai penguat rasa.",
+      "category": "Asupan Garam"
+    },
+    {
+      "title": "Bergerak ringan",
+      "excerpt": "Jalan santai 20-30 menit membantu menjaga kebugaran tubuh.",
+      "content": "Aktivitas ringan yang dilakukan rutin membantu menjaga kebugaran. Mulai dengan jalan santai sesuai kemampuan, lakukan pemanasan, dan berhenti bila merasa pusing, sesak, atau tidak nyaman.",
+      "category": "Aktivitas"
+    },
+    {
+      "title": "Tidur cukup",
+      "excerpt": "Usahakan tidur teratur agar tubuh lebih siap menjalani hari.",
+      "content": "Jadwal tidur yang teratur membantu tubuh beristirahat. Kurangi kafein pada malam hari, buat suasana kamar nyaman, dan hindari layar terang menjelang waktu tidur.",
+      "category": "Kebiasaan"
+    },
+    {
+      "title": "Pilih air putih",
+      "excerpt": "Batasi minuman kemasan dan minuman dengan tambahan gula.",
+      "content": "Air putih merupakan pilihan utama untuk memenuhi kebutuhan cairan. Batasi minuman kemasan, sirup, dan minuman dengan gula tambahan agar asupan gula harian tetap terkendali.",
+      "category": "Asupan Gula"
+    }
+  ]
+}

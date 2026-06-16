@@ -1,0 +1,10 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Seluruh data bisnis diakses melalui Firebase Functions SIDIDI.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+
+# Next.js
+.next/
+out/
+
+# Logs
+*.log
+npm-debug.log*
+firebase-debug.log
+firebase-debug.*.log
+
+# Environment
+.env
+.env.local
+serviceAccountKey.json
+**/serviceAccountKey.json
+
+# Firebase
+.firebase/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
