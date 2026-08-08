@@ -134,6 +134,7 @@ Persiapan data awal setelah credential lokal tersedia:
 
 ```bash
 npm run seed:foods
+npm run seed:resep
 npm run bootstrap-admin -- admin@example.com "Nama Admin"
 ```
 

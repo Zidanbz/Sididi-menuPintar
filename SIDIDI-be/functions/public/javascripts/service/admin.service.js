@@ -4,6 +4,7 @@ const healthLogRepo = require('../repo/healthLog.repo');
 const dailyFoodLogRepo = require('../repo/dailyFoodLog.repo');
 const researchRepo = require('../repo/research.repo');
 const userRepo = require('../repo/user.repo');
+const { paginate } = require('../helper/pagination');
 const { isPlainObject } = require('../helper/validation');
 
 async function dashboardSummary(req, res) {
@@ -51,18 +52,10 @@ async function listRespondents(req, res) {
   } else if (req.query.status === 'inactive') {
     respondents = respondents.filter((user) => !user.isActive);
   }
-  const requestedPage = Number.parseInt(req.query.page, 10);
-  const requestedLimit = Number.parseInt(req.query.limit, 10);
-  const page = Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1;
-  const limit =
-    Number.isFinite(requestedLimit) && requestedLimit > 0
-      ? Math.min(requestedLimit, 100)
-      : 25;
-  const total = respondents.length;
-  respondents = respondents.slice((page - 1) * limit, page * limit);
+  const paged = paginate(respondents, req.query, { defaultLimit: 25, maxLimit: 100 });
   return successResponse(res, 'Berhasil mengambil daftar responden', {
-    respondents,
-    pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    respondents: paged.data,
+    pagination: paged.pagination,
   });
 }
 

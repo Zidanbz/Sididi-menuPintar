@@ -542,65 +542,108 @@ class _AuthFormCard extends StatelessWidget {
     AuthController auth,
   ) async {
     final controller = TextEditingController(text: initialEmail);
+    final messenger = ScaffoldMessenger.of(context);
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (context) {
-        return Padding(
-          padding: EdgeInsets.fromLTRB(
-            18,
-            18,
-            18,
-            MediaQuery.viewInsetsOf(context).bottom + 18,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'Reset password',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+        var isSending = false;
+        String? localError;
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            return Padding(
+              padding: EdgeInsets.fromLTRB(
+                18,
+                18,
+                18,
+                MediaQuery.viewInsetsOf(context).bottom + 18,
               ),
-              const SizedBox(height: 6),
-              const Text(
-                'Tautan pemulihan akan dikirim ke email Anda.',
-                style: TextStyle(color: Color(0xFF66726D)),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                key: const Key('reset-email-field'),
-                controller: controller,
-                keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(
-                  labelText: 'Email',
-                  prefixIcon: Icon(Icons.mail_outline),
-                ),
-              ),
-              const SizedBox(height: 14),
-              FilledButton.icon(
-                key: const Key('send-reset-link'),
-                onPressed: () async {
-                  final email = controller.text.trim();
-                  if (!email.contains('@')) {
-                    return;
-                  }
-                  final sent = await auth.sendPasswordResetEmail(email);
-                  if (!context.mounted || !sent) {
-                    return;
-                  }
-                  Navigator.pop(context);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Tautan reset dikirim ke $email'),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Reset password',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    'Tautan pemulihan akan dikirim ke email Anda.',
+                    style: TextStyle(color: Color(0xFF66726D)),
+                  ),
+                  const SizedBox(height: 16),
+                  TextField(
+                    key: const Key('reset-email-field'),
+                    controller: controller,
+                    keyboardType: TextInputType.emailAddress,
+                    enabled: !isSending,
+                    decoration: const InputDecoration(
+                      labelText: 'Email',
+                      prefixIcon: Icon(Icons.mail_outline),
                     ),
-                  );
-                },
-                icon: const Icon(Icons.send_outlined),
-                label: const Text('Kirim tautan reset'),
+                  ),
+                  if (localError != null) ...[
+                    const SizedBox(height: 10),
+                    _ErrorMessage(message: localError!),
+                  ],
+                  const SizedBox(height: 14),
+                  FilledButton.icon(
+                    key: const Key('send-reset-link'),
+                    onPressed: isSending
+                        ? null
+                        : () async {
+                            final email = controller.text.trim();
+                            if (!email.contains('@')) {
+                              setModalState(() {
+                                localError = 'Masukkan email yang valid';
+                              });
+                              return;
+                            }
+
+                            final navigator = Navigator.of(context);
+                            setModalState(() {
+                              isSending = true;
+                              localError = null;
+                            });
+
+                            try {
+                              await auth.sendPasswordResetEmail(email);
+                              if (!navigator.mounted || !messenger.mounted) {
+                                return;
+                              }
+                              navigator.pop();
+                              messenger.showSnackBar(
+                                SnackBar(
+                                  content:
+                                      Text('Tautan reset dikirim ke $email'),
+                                ),
+                              );
+                            } catch (error) {
+                              if (!navigator.mounted) return;
+                              setModalState(() {
+                                isSending = false;
+                                localError = error.toString();
+                              });
+                            }
+                          },
+                    icon: isSending
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Icon(Icons.send_outlined),
+                    label: Text(
+                      isSending ? 'Mengirim...' : 'Kirim tautan reset',
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            );
+          },
         );
       },
     );

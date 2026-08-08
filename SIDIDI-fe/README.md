@@ -2,6 +2,28 @@
 
 A new Flutter project.
 
+## Menjalankan project dari SSD ExFAT di macOS
+
+macOS membuat file metadata AppleDouble (`._*`) pada volume ExFAT. File ini
+dapat terbaca sebagai resource Android dan menyebabkan
+`parseDebugLocalResources` gagal. Gunakan wrapper berikut agar output build
+ditulis ke cache internal macOS:
+
+```bash
+./tool/flutter_exfat.sh run
+```
+
+Perintah Flutter lain juga dapat diteruskan melalui wrapper:
+
+```bash
+./tool/flutter_exfat.sh test test/widget_test.dart
+./tool/flutter_exfat.sh build apk --debug
+./tool/flutter_exfat.sh clean
+```
+
+Jika terdapat folder `build` biasa, wrapper memindahkannya ke folder backup di
+`$TMPDIR` sebelum membuat symlink. Wrapper tidak menghapus source aplikasi.
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.

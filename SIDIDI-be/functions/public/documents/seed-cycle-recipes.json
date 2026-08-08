@@ -1,0 +1,1405 @@
+[
+  {
+    "title": "Menu Hari I - Pagi",
+    "description": "Siklus menu 8 hari untuk pagi pukul 07:00 - 08:00.",
+    "imageFile": "docx-resep-02.jpeg",
+    "tags": [
+      "Siklus 8 hari",
+      "Pagi"
+    ],
+    "mealCategories": [
+      "sarapan"
+    ],
+    "ingredients": [
+      "BUBUR BERAS",
+      "AYAM SUWIR",
+      "KUAH UNGKEP AYAM"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 1,
+    "cycleMeal": "Pagi",
+    "servingTime": "07:00 - 08:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari I - Selingan Pagi",
+    "description": "Siklus menu 8 hari untuk selingan pagi pukul 10:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Pagi"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH MELON (DM RG)"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 1,
+    "cycleMeal": "Selingan Pagi",
+    "servingTime": "10:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari I - Siang",
+    "description": "Siklus menu 8 hari untuk siang pukul 12:00 - 13:00.",
+    "imageFile": "sup-ikan-tahu-kukus.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Siang"
+    ],
+    "mealCategories": [
+      "makan_siang"
+    ],
+    "ingredients": [
+      "NASI",
+      "PEPES IKAN TUNA BB BALI",
+      "PERKEDEL KENTANG KUKUS",
+      "TUMIS SAYUR PELANGI"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 1,
+    "cycleMeal": "Siang",
+    "servingTime": "12:00 - 13:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari I - Selingan Sore",
+    "description": "Siklus menu 8 hari untuk selingan sore pukul 15:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Sore"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH MELON"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 1,
+    "cycleMeal": "Selingan Sore",
+    "servingTime": "15:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari I - Malam",
+    "description": "Siklus menu 8 hari untuk malam pukul 17:00 - 18:00.",
+    "imageFile": "pecel-sayur.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Malam"
+    ],
+    "mealCategories": [
+      "makan_malam"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "AYAM BAKAR KECAP",
+      "TUMIS TEMPE",
+      "SUP GAMBAS + WORTEL+LAKSA"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 1,
+    "cycleMeal": "Malam",
+    "servingTime": "17:00 - 18:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari I - Selingan Malam",
+    "description": "Siklus menu 8 hari untuk selingan malam pukul 19:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Malam"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH PISANG ATAU MELON (RP)"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 1,
+    "cycleMeal": "Selingan Malam",
+    "servingTime": "19:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari II - Pagi",
+    "description": "Siklus menu 8 hari untuk pagi pukul 07:00 - 08:00.",
+    "imageFile": "sup-ikan-tahu-kukus.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Pagi"
+    ],
+    "mealCategories": [
+      "sarapan"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "TUNA PINDANG KUNING",
+      "TUMIS WORTEL"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 2,
+    "cycleMeal": "Pagi",
+    "servingTime": "07:00 - 08:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari II - Selingan Pagi",
+    "description": "Siklus menu 8 hari untuk selingan pagi pukul 10:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Pagi"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH PEPAYA (DM RG)"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 2,
+    "cycleMeal": "Selingan Pagi",
+    "servingTime": "10:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari II - Siang",
+    "description": "Siklus menu 8 hari untuk siang pukul 12:00 - 13:00.",
+    "imageFile": "tahu-tempe-bacem.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Siang"
+    ],
+    "mealCategories": [
+      "makan_siang"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "AYAM PANGGANG BB RUJAK",
+      "TAHU BACEM",
+      "TUMIS LABU SIAM-JAGUNG"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 2,
+    "cycleMeal": "Siang",
+    "servingTime": "12:00 - 13:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari II - Selingan Sore",
+    "description": "Siklus menu 8 hari untuk selingan sore pukul 15:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Sore"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH PEPAYA"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 2,
+    "cycleMeal": "Selingan Sore",
+    "servingTime": "15:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari II - Malam",
+    "description": "Siklus menu 8 hari untuk malam pukul 17:00 - 18:00.",
+    "imageFile": "docx-resep-12.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Malam"
+    ],
+    "mealCategories": [
+      "makan_malam"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "PEPES BANDENG KEMANGI",
+      "TEMPE KUKUS",
+      "SUP SAYURAN"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 2,
+    "cycleMeal": "Malam",
+    "servingTime": "17:00 - 18:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari II - Selingan Malam",
+    "description": "Siklus menu 8 hari untuk selingan malam pukul 19:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Malam"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH PISANG ATAU PEPAYA"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 2,
+    "cycleMeal": "Selingan Malam",
+    "servingTime": "19:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari III - Pagi",
+    "description": "Siklus menu 8 hari untuk pagi pukul 07:00 - 08:00.",
+    "imageFile": "docx-resep-02.jpeg",
+    "tags": [
+      "Siklus 8 hari",
+      "Pagi"
+    ],
+    "mealCategories": [
+      "sarapan"
+    ],
+    "ingredients": [
+      "BUBUR BERAS",
+      "TELUR DADAR"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 3,
+    "cycleMeal": "Pagi",
+    "servingTime": "07:00 - 08:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari III - Selingan Pagi",
+    "description": "Siklus menu 8 hari untuk selingan pagi pukul 10:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Pagi"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH SEMANGKA (DM RG)"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 3,
+    "cycleMeal": "Selingan Pagi",
+    "servingTime": "10:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari III - Siang",
+    "description": "Siklus menu 8 hari untuk siang pukul 12:00 - 13:00.",
+    "imageFile": "docx-resep-07.jpeg",
+    "tags": [
+      "Siklus 8 hari",
+      "Siang"
+    ],
+    "mealCategories": [
+      "makan_siang"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "SEMUR TELUR",
+      "TUMIS WORTEL, TAUGE"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 3,
+    "cycleMeal": "Siang",
+    "servingTime": "12:00 - 13:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari III - Selingan Sore",
+    "description": "Siklus menu 8 hari untuk selingan sore pukul 15:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Sore"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH SEMANGKA"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 3,
+    "cycleMeal": "Selingan Sore",
+    "servingTime": "15:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari III - Malam",
+    "description": "Siklus menu 8 hari untuk malam pukul 17:00 - 18:00.",
+    "imageFile": "sup-ikan-tahu-kukus.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Malam"
+    ],
+    "mealCategories": [
+      "makan_malam"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "IKAN BAKAR BUMBU KUNING",
+      "OSENG TEMPE",
+      "SUP KENTANG,WORTEL,LAKSA"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 3,
+    "cycleMeal": "Malam",
+    "servingTime": "17:00 - 18:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari III - Selingan Malam",
+    "description": "Siklus menu 8 hari untuk selingan malam pukul 19:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Malam"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH SEMANGKA"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 3,
+    "cycleMeal": "Selingan Malam",
+    "servingTime": "19:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari IV - Pagi",
+    "description": "Siklus menu 8 hari untuk pagi pukul 07:00 - 08:00.",
+    "imageFile": "docx-resep-02.jpeg",
+    "tags": [
+      "Siklus 8 hari",
+      "Pagi"
+    ],
+    "mealCategories": [
+      "sarapan"
+    ],
+    "ingredients": [
+      "BUBUR SANTAN ENCER",
+      "AYAM UNGKEP CABE MERAH",
+      "TUMIS KACANG PANJANG"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 4,
+    "cycleMeal": "Pagi",
+    "servingTime": "07:00 - 08:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari IV - Selingan Pagi",
+    "description": "Siklus menu 8 hari untuk selingan pagi pukul 10:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Pagi"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH MELON (DM RG)"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 4,
+    "cycleMeal": "Selingan Pagi",
+    "servingTime": "10:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari IV - Siang",
+    "description": "Siklus menu 8 hari untuk siang pukul 12:00 - 13:00.",
+    "imageFile": "docx-resep-05.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Siang"
+    ],
+    "mealCategories": [
+      "makan_siang"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "IKAN PINDANG SERANI",
+      "TEMPE BUMBU UNGKEP",
+      "TUMIS GAMBAS"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 4,
+    "cycleMeal": "Siang",
+    "servingTime": "12:00 - 13:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari IV - Selingan Sore",
+    "description": "Siklus menu 8 hari untuk selingan sore pukul 15:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Sore"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH MELON"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 4,
+    "cycleMeal": "Selingan Sore",
+    "servingTime": "15:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari IV - Malam",
+    "description": "Siklus menu 8 hari untuk malam pukul 17:00 - 18:00.",
+    "imageFile": "pecel-sayur.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Malam"
+    ],
+    "mealCategories": [
+      "makan_malam"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "PEPES AYAM",
+      "MASAK TAHU BB IRIS",
+      "CAPCAY KUAH"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 4,
+    "cycleMeal": "Malam",
+    "servingTime": "17:00 - 18:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari IV - Selingan Malam",
+    "description": "Siklus menu 8 hari untuk selingan malam pukul 19:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Malam"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH PISANG SUSU-MELON (RP)"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 4,
+    "cycleMeal": "Selingan Malam",
+    "servingTime": "19:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari V - Pagi",
+    "description": "Siklus menu 8 hari untuk pagi pukul 07:00 - 08:00.",
+    "imageFile": "docx-resep-02.jpeg",
+    "tags": [
+      "Siklus 8 hari",
+      "Pagi"
+    ],
+    "mealCategories": [
+      "sarapan"
+    ],
+    "ingredients": [
+      "BUBUR GURIH",
+      "TELUR CEPLOK TUMIS KECAP",
+      "TUMIS BUNCIS"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 5,
+    "cycleMeal": "Pagi",
+    "servingTime": "07:00 - 08:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari V - Selingan Pagi",
+    "description": "Siklus menu 8 hari untuk selingan pagi pukul 10:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Pagi"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH PEPAYA (DM RG)"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 5,
+    "cycleMeal": "Selingan Pagi",
+    "servingTime": "10:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari V - Siang",
+    "description": "Siklus menu 8 hari untuk siang pukul 12:00 - 13:00.",
+    "imageFile": "sup-ikan-tahu-kukus.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Siang"
+    ],
+    "mealCategories": [
+      "makan_siang"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "IKAN BAKAR DABU-DABU",
+      "PEPES TAHU",
+      "TUMIS WORTEL,KETIMUN"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 5,
+    "cycleMeal": "Siang",
+    "servingTime": "12:00 - 13:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari V - Selingan Sore",
+    "description": "Siklus menu 8 hari untuk selingan sore pukul 15:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Sore"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH PEPAYA"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 5,
+    "cycleMeal": "Selingan Sore",
+    "servingTime": "15:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari V - Malam",
+    "description": "Siklus menu 8 hari untuk malam pukul 17:00 - 18:00.",
+    "imageFile": "sup-ikan-tahu-kukus.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Malam"
+    ],
+    "mealCategories": [
+      "makan_malam"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "IKAN BB ARSIK",
+      "TEMPE ASAM MANIS",
+      "SAYUR BENING LABU SIAM,JAGUNG, TERONG"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 5,
+    "cycleMeal": "Malam",
+    "servingTime": "17:00 - 18:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari V - Selingan Malam",
+    "description": "Siklus menu 8 hari untuk selingan malam pukul 19:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Malam"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH PISANG ATAU PEPAYA"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 5,
+    "cycleMeal": "Selingan Malam",
+    "servingTime": "19:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VI - Pagi",
+    "description": "Siklus menu 8 hari untuk pagi pukul 07:00 - 08:00.",
+    "imageFile": "docx-resep-02.jpeg",
+    "tags": [
+      "Siklus 8 hari",
+      "Pagi"
+    ],
+    "mealCategories": [
+      "sarapan"
+    ],
+    "ingredients": [
+      "BUBUR MANADO",
+      "IKAN PALLUMARA"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 6,
+    "cycleMeal": "Pagi",
+    "servingTime": "07:00 - 08:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VI - Selingan Pagi",
+    "description": "Siklus menu 8 hari untuk selingan pagi pukul 10:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Pagi"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH SEMANGKA"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 6,
+    "cycleMeal": "Selingan Pagi",
+    "servingTime": "10:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VI - Siang",
+    "description": "Siklus menu 8 hari untuk siang pukul 12:00 - 13:00.",
+    "imageFile": "pecel-sayur.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Siang"
+    ],
+    "mealCategories": [
+      "makan_siang"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "AYAM MASAK PAPRIKA",
+      "TEMPE BAKAR",
+      "SAYUR BENING LABU SIAM,JAGUNG"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 6,
+    "cycleMeal": "Siang",
+    "servingTime": "12:00 - 13:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VI - Selingan Sore",
+    "description": "Siklus menu 8 hari untuk selingan sore pukul 15:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Sore"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH JERUK"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 6,
+    "cycleMeal": "Selingan Sore",
+    "servingTime": "15:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VI - Malam",
+    "description": "Siklus menu 8 hari untuk malam pukul 17:00 - 18:00.",
+    "imageFile": "docx-resep-06.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Malam"
+    ],
+    "mealCategories": [
+      "makan_malam"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "IKAN CAKALANG MASAK MERAH",
+      "TUMIS KECAP TAHU",
+      "ORAK ARIK LABU SIAM, WORTEL"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 6,
+    "cycleMeal": "Malam",
+    "servingTime": "17:00 - 18:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VI - Selingan Malam",
+    "description": "Siklus menu 8 hari untuk selingan malam pukul 19:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Malam"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH PISANG RAJA ATAU SEMANGKA (RP)"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 6,
+    "cycleMeal": "Selingan Malam",
+    "servingTime": "19:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VII - Pagi",
+    "description": "Siklus menu 8 hari untuk pagi pukul 07:00 - 08:00.",
+    "imageFile": "pecel-sayur.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Pagi"
+    ],
+    "mealCategories": [
+      "sarapan"
+    ],
+    "ingredients": [
+      "NASI",
+      "SEMUR AYAM",
+      "TUMIS WORTEL BUNCIS"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 7,
+    "cycleMeal": "Pagi",
+    "servingTime": "07:00 - 08:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VII - Selingan Pagi",
+    "description": "Siklus menu 8 hari untuk selingan pagi pukul 10:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Pagi"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH MELON (DM RG)"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 7,
+    "cycleMeal": "Selingan Pagi",
+    "servingTime": "10:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VII - Siang",
+    "description": "Siklus menu 8 hari untuk siang pukul 12:00 - 13:00.",
+    "imageFile": "docx-resep-09.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Siang"
+    ],
+    "mealCategories": [
+      "makan_siang"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "SUP IKAN TOMAT",
+      "TERIK TAHU",
+      "ORAK ARIK WORTEL"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 7,
+    "cycleMeal": "Siang",
+    "servingTime": "12:00 - 13:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VII - Selingan Sore",
+    "description": "Siklus menu 8 hari untuk selingan sore pukul 15:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Sore"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH MELON"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 7,
+    "cycleMeal": "Selingan Sore",
+    "servingTime": "15:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VII - Malam",
+    "description": "Siklus menu 8 hari untuk malam pukul 17:00 - 18:00.",
+    "imageFile": "tahu-tempe-bacem.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Malam"
+    ],
+    "mealCategories": [
+      "makan_malam"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "ASEM-ASEM BANDENG",
+      "TEMPE BACEM",
+      "SUP LABU KUNING"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 7,
+    "cycleMeal": "Malam",
+    "servingTime": "17:00 - 18:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VII - Selingan Malam",
+    "description": "Siklus menu 8 hari untuk selingan malam pukul 19:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Malam"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH PISANG SUSU ATAU MELON (RP)"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 7,
+    "cycleMeal": "Selingan Malam",
+    "servingTime": "19:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VIII - Pagi",
+    "description": "Siklus menu 8 hari untuk pagi pukul 07:00 - 08:00.",
+    "imageFile": "ikan-pallumara-kangkung.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Pagi"
+    ],
+    "mealCategories": [
+      "sarapan"
+    ],
+    "ingredients": [
+      "BIHUN GORENG SAWI HIJAU",
+      "TELUR REBUS"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 8,
+    "cycleMeal": "Pagi",
+    "servingTime": "07:00 - 08:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VIII - Selingan Pagi",
+    "description": "Siklus menu 8 hari untuk selingan pagi pukul 10:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Pagi"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH MELON (DM RG)"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 8,
+    "cycleMeal": "Selingan Pagi",
+    "servingTime": "10:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VIII - Siang",
+    "description": "Siklus menu 8 hari untuk siang pukul 12:00 - 13:00.",
+    "imageFile": "docx-resep-04.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Siang"
+    ],
+    "mealCategories": [
+      "makan_siang"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "TELUR REBUS ASAM MANIS",
+      "SUP TAHU TELUR DAN MAKARONI"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 8,
+    "cycleMeal": "Siang",
+    "servingTime": "12:00 - 13:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VIII - Selingan Sore",
+    "description": "Siklus menu 8 hari untuk selingan sore pukul 15:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Sore"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH JERUK"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 8,
+    "cycleMeal": "Selingan Sore",
+    "servingTime": "15:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VIII - Malam",
+    "description": "Siklus menu 8 hari untuk malam pukul 17:00 - 18:00.",
+    "imageFile": "docx-resep-11.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Malam"
+    ],
+    "mealCategories": [
+      "makan_malam"
+    ],
+    "ingredients": [
+      "NASI PUTIH",
+      "AYAM KUAH KEMANGI",
+      "OSENG TAHU CABE HIJAU",
+      "TUMIS KEMBANG KOL,WORTEL"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 8,
+    "cycleMeal": "Malam",
+    "servingTime": "17:00 - 18:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  },
+  {
+    "title": "Menu Hari VIII - Selingan Malam",
+    "description": "Siklus menu 8 hari untuk selingan malam pukul 19:00.",
+    "imageFile": "fruit-plate.png",
+    "tags": [
+      "Siklus 8 hari",
+      "Selingan Malam"
+    ],
+    "mealCategories": [
+      "camilan"
+    ],
+    "ingredients": [
+      "BUAH PISANG SUSU-MELON (RP)"
+    ],
+    "instructions": [
+      "Siapkan semua komponen menu sesuai porsi yang dianjurkan.",
+      "Utamakan olahan rebus, kukus, panggang, atau tumis dengan sedikit minyak.",
+      "Batasi garam dan penyedap; gunakan bawang, kunyit, jahe, tomat, atau jeruk nipis untuk rasa.",
+      "Sajikan menu saat hangat dan catat porsi yang dikonsumsi di aplikasi."
+    ],
+    "caloriesKcal": 0,
+    "sodiumMg": 0,
+    "sugarGram": 0,
+    "cycleDay": 8,
+    "cycleMeal": "Selingan Malam",
+    "servingTime": "19:00",
+    "sourceName": "REVISI SIKLUS MENU 8 HARI.xlsx"
+  }
+]

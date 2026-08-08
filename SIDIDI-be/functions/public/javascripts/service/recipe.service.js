@@ -6,6 +6,7 @@ const {
   validateNumberRange,
   validateRequiredString,
 } = require('../helper/validation');
+const { paginate } = require('../helper/pagination');
 const recipeRepo = require('../repo/recipe.repo');
 const userRepo = require('../repo/user.repo');
 
@@ -41,7 +42,7 @@ function validateRecipe(body) {
 }
 
 function recipePayload(body) {
-  return {
+  const payload = {
     title: normalizeString(body.title),
     description: normalizeString(body.description),
     imageUrl: normalizeString(body.imageUrl),
@@ -53,6 +54,25 @@ function recipePayload(body) {
     sodiumMg: Math.round(toNumber(body.sodiumMg)),
     sugarGram: toNumber(body.sugarGram),
   };
+
+  const cycleDay = toNumber(body.cycleDay);
+  if (Number.isFinite(cycleDay) && cycleDay > 0) {
+    payload.cycleDay = Math.round(cycleDay);
+  }
+
+  const cycleMeal = normalizeString(body.cycleMeal);
+  if (cycleMeal) payload.cycleMeal = cycleMeal;
+
+  const servingTime = normalizeString(body.servingTime);
+  if (servingTime) payload.servingTime = servingTime;
+
+  const sourceName = normalizeString(body.sourceName);
+  if (sourceName) payload.sourceName = sourceName;
+
+  const sourceReferences = normalizeStringArray(body.sourceReferences);
+  if (sourceReferences.length > 0) payload.sourceReferences = sourceReferences;
+
+  return payload;
 }
 
 async function requireAdmin(req, res) {
@@ -67,8 +87,37 @@ async function requireAdmin(req, res) {
 }
 
 async function listRecipes(req, res) {
-  const recipes = await recipeRepo.listActive();
-  return successResponse(res, 'Berhasil mengambil resep', { recipes });
+  let recipes = await recipeRepo.listActive();
+  const search = normalizeString(req.query.search).toLowerCase();
+  const filter = normalizeString(req.query.filter).toLowerCase();
+  if (search) {
+    recipes = recipes.filter((recipe) =>
+      [
+        recipe.title,
+        recipe.description,
+        recipe.cycleMeal,
+        recipe.servingTime,
+        recipe.cycleDay ? `hari ${recipe.cycleDay}` : '',
+        ...(Array.isArray(recipe.tags) ? recipe.tags : []),
+        ...(Array.isArray(recipe.mealCategories) ? recipe.mealCategories : []),
+        ...(Array.isArray(recipe.ingredients) ? recipe.ingredients : []),
+      ].join(' ').toLowerCase().includes(search),
+    );
+  }
+  if (filter) {
+    recipes = recipes.filter((recipe) =>
+      [
+        ...(Array.isArray(recipe.tags) ? recipe.tags : []),
+        ...(Array.isArray(recipe.mealCategories) ? recipe.mealCategories : []),
+        recipe.cycleDay ? `Hari ${recipe.cycleDay}` : '',
+      ].some((value) => String(value).toLowerCase() === filter),
+    );
+  }
+  const paged = paginate(recipes, req.query, { defaultLimit: recipes.length || 25, maxLimit: 100 });
+  return successResponse(res, 'Berhasil mengambil resep', {
+    recipes: paged.data,
+    pagination: paged.pagination,
+  });
 }
 
 async function getRecipe(req, res) {

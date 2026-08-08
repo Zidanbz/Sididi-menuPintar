@@ -4,6 +4,7 @@ const {
   normalizeString,
   validateRequiredString,
 } = require('../helper/validation');
+const { paginate } = require('../helper/pagination');
 const masterDataRepo = require('../repo/masterData.repo');
 
 const COLLECTION = 'recommendations';
@@ -63,8 +64,29 @@ async function listRecommendations(req, res) {
   const recommendations = (await masterDataRepo.list(COLLECTION, 'isActive'))
     .filter((item) => !item.validFrom || milliseconds(item.validFrom) <= now)
     .filter((item) => !item.validTo || milliseconds(item.validTo) >= now);
+  const search = normalizeString(req.query.search).toLowerCase();
+  const filter = normalizeString(req.query.filter).toLowerCase();
+  let filtered = recommendations;
+  if (search) {
+    filtered = filtered.filter((item) =>
+      [
+        item.title,
+        item.description,
+        item.mealCategory,
+        ...(Array.isArray(item.items) ? item.items.map((entry) => entry.label || entry.name || entry.title) : []),
+      ].join(' ').toLowerCase().includes(search),
+    );
+  }
+  if (filter) {
+    filtered = filtered.filter((item) => String(item.mealCategory || '').toLowerCase() === filter);
+  }
+  const paged = paginate(filtered, req.query, {
+    defaultLimit: filtered.length || 25,
+    maxLimit: 100,
+  });
   return successResponse(res, 'Berhasil mengambil rekomendasi aktif', {
-    recommendations,
+    recommendations: paged.data,
+    pagination: paged.pagination,
   });
 }
 

@@ -50,6 +50,11 @@ function foodSnapshot(food) {
     caloriesKcal: Math.max(0, Math.round(toNumber(food.caloriesKcal) || 0)),
     sodiumMg: Math.max(0, Math.round(toNumber(food.sodiumMg) || 0)),
     sugarGram: Math.max(0, toNumber(food.sugarGram) || 0),
+    proteinGram: Math.max(0, toNumber(food.proteinGram) || 0),
+    fatGram: Math.max(0, toNumber(food.fatGram) || 0),
+    carbohydrateGram: Math.max(0, toNumber(food.carbohydrateGram) || 0),
+    fiberGram: Math.max(0, toNumber(food.fiberGram) || 0),
+    potassiumMg: Math.max(0, toNumber(food.potassiumMg) || 0),
   };
 }
 
@@ -60,6 +65,11 @@ function detectedFoodSnapshot(food) {
     caloriesKcal: Math.max(0, Math.round(toNumber(food.caloriesKcal) || 0)),
     sodiumMg: Math.max(0, Math.round(toNumber(food.sodiumMg) || 0)),
     sugarGram: Math.max(0, toNumber(food.sugarGram) || 0),
+    proteinGram: Math.max(0, toNumber(food.proteinGram) || 0),
+    fatGram: Math.max(0, toNumber(food.fatGram) || 0),
+    carbohydrateGram: Math.max(0, toNumber(food.carbohydrateGram) || 0),
+    fiberGram: Math.max(0, toNumber(food.fiberGram) || 0),
+    potassiumMg: Math.max(0, toNumber(food.potassiumMg) || 0),
   };
 }
 
@@ -96,6 +106,11 @@ function foodDetectionSnapshot(food, confidence = 0.66, source = 'catalog') {
     caloriesKcal: Math.max(0, Math.round(toNumber(food.caloriesKcal) || 0)),
     sodiumMg: Math.max(0, Math.round(toNumber(food.sodiumMg) || 0)),
     sugarGram: Math.max(0, toNumber(food.sugarGram) || 0),
+    proteinGram: Math.max(0, toNumber(food.proteinGram) || 0),
+    fatGram: Math.max(0, toNumber(food.fatGram) || 0),
+    carbohydrateGram: Math.max(0, toNumber(food.carbohydrateGram) || 0),
+    fiberGram: Math.max(0, toNumber(food.fiberGram) || 0),
+    potassiumMg: Math.max(0, toNumber(food.potassiumMg) || 0),
     category: food.category || null,
     source,
   };
@@ -112,6 +127,11 @@ function estimatedFoodDetectionSnapshot(item) {
     caloriesKcal: Math.max(0, Math.round(toNumber(item.caloriesKcal) || 0)),
     sodiumMg: Math.max(0, Math.round(toNumber(item.sodiumMg) || 0)),
     sugarGram: Math.max(0, toNumber(item.sugarGram) || 0),
+    proteinGram: Math.max(0, toNumber(item.proteinGram) || 0),
+    fatGram: Math.max(0, toNumber(item.fatGram) || 0),
+    carbohydrateGram: Math.max(0, toNumber(item.carbohydrateGram) || 0),
+    fiberGram: Math.max(0, toNumber(item.fiberGram) || 0),
+    potassiumMg: Math.max(0, toNumber(item.potassiumMg) || 0),
     category: normalizeString(item.category) || 'lauk',
     source: 'gemini_estimate',
   };
@@ -182,6 +202,11 @@ async function detectWithGemini({ imageBase64, mimeType, mealCategory, foods }) 
     caloriesKcal: food.caloriesKcal,
     sodiumMg: food.sodiumMg,
     sugarGram: food.sugarGram,
+    proteinGram: food.proteinGram,
+    fatGram: food.fatGram,
+    carbohydrateGram: food.carbohydrateGram,
+    fiberGram: food.fiberGram,
+    potassiumMg: food.potassiumMg,
   }));
   const prompt = [
     'Anda adalah asisten pencatatan makanan untuk aplikasi hipertensi SIDIDI.',
@@ -192,7 +217,7 @@ async function detectWithGemini({ imageBase64, mimeType, mealCategory, foods }) 
     'Contoh: jika tampak ayam goreng, balas "Ayam goreng" walaupun katalog tidak memuat ayam.',
     'Jangan mengarang makanan yang tidak tampak. Jangan pilih bubur/nasi/ikan jika foto tampak ayam goreng.',
     'Balas JSON valid saja tanpa markdown dengan format:',
-    '{"items":[{"foodId":"id katalog atau null","foodName":"nama makanan","servingLabel":"1 porsi","confidence":0.0,"caloriesKcal":0,"sodiumMg":0,"sugarGram":0,"category":"lauk"}]}',
+    '{"items":[{"foodId":"id katalog atau null","foodName":"nama makanan","servingLabel":"1 porsi","confidence":0.0,"caloriesKcal":0,"sodiumMg":0,"sugarGram":0,"proteinGram":0,"fatGram":0,"carbohydrateGram":0,"fiberGram":0,"potassiumMg":0,"category":"lauk"}]}',
     'Jika foto tidak jelas, balas {"items":[]}.',
     `Katalog: ${JSON.stringify(catalog)}`,
   ].join('\n');
@@ -277,6 +302,26 @@ function payload(body, userId) {
       ),
       sugarGram: foods.reduce(
         (total, food) => total + food.sugarGram * food.portion,
+        0,
+      ),
+      proteinGram: foods.reduce(
+        (total, food) => total + food.proteinGram * food.portion,
+        0,
+      ),
+      fatGram: foods.reduce(
+        (total, food) => total + food.fatGram * food.portion,
+        0,
+      ),
+      carbohydrateGram: foods.reduce(
+        (total, food) => total + food.carbohydrateGram * food.portion,
+        0,
+      ),
+      fiberGram: foods.reduce(
+        (total, food) => total + food.fiberGram * food.portion,
+        0,
+      ),
+      potassiumMg: foods.reduce(
+        (total, food) => total + food.potassiumMg * food.portion,
         0,
       ),
     },

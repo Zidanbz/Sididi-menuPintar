@@ -5,16 +5,34 @@ import 'package:sididi/core/widgets/sididi_logo.dart';
 import 'package:sididi/main.dart';
 
 void main() {
-  Future<void> pumpPastSplash(WidgetTester tester) async {
-    await tester.pump(const Duration(milliseconds: 2400));
+  Future<void> enterApp(WidgetTester tester) async {
+    await tester.pumpAndSettle();
+    final enterButton = find.byKey(const Key('enter-sididi-button'));
+    await tester.ensureVisible(enterButton);
+    await tester.pumpAndSettle();
+    await tester.tap(enterButton);
     await tester.pumpAndSettle();
   }
+
+  testWidgets('shows SIDIDI welcome splash before auth page', (tester) async {
+    await tester.pumpWidget(
+      SididiRoot(authRepository: LocalDemoAuthRepository()),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('SIDIDI'), findsOneWidget);
+    expect(find.text('MENU PINTAR HIPERTENSI'), findsOneWidget);
+    expect(find.text('TIM PENELITI SIDIDI'), findsOneWidget);
+    expect(find.text('Universitas Muslim Indonesia'), findsOneWidget);
+    expect(find.byKey(const Key('enter-sididi-button')), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Masuk'), findsNothing);
+  });
 
   testWidgets('starts on auth page', (tester) async {
     await tester.pumpWidget(
       SididiRoot(authRepository: LocalDemoAuthRepository()),
     );
-    await pumpPastSplash(tester);
+    await enterApp(tester);
 
     expect(find.byType(SididiLogo), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
@@ -63,7 +81,7 @@ void main() {
     await tester.pumpWidget(
       SididiRoot(authRepository: LocalDemoAuthRepository()),
     );
-    await pumpPastSplash(tester);
+    await enterApp(tester);
 
     await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
     await tester.pumpAndSettle();
@@ -104,7 +122,7 @@ void main() {
     expect(find.text('Resep menu rendah garam'), findsOneWidget);
     await tester.tap(find.byKey(const Key('open-recipe-library')));
     await tester.pumpAndSettle();
-    expect(find.text('Cari Resep'), findsOneWidget);
+    expect(find.text('Rekomendasi harian'), findsOneWidget);
     expect(find.byKey(const Key('recipe-search-field')), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();

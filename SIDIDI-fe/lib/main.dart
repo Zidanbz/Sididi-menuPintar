@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -13,15 +15,33 @@ import 'features/home/presentation/home_page.dart';
 import 'features/splash/presentation/splash_page.dart';
 import 'firebase_options.dart';
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await NotificationService.instance.initialize();
 
   runApp(
-    SididiRoot(
-      authRepository: await _buildAuthRepository(),
+    SididiApp(
+      authRepositoryFuture: _buildAuthRepository(),
     ),
   );
+
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    unawaited(_initializeNotifications());
+  });
+}
+
+Future<void> _initializeNotifications() async {
+  try {
+    await NotificationService.instance.initialize();
+  } catch (error, stackTrace) {
+    FlutterError.reportError(
+      FlutterErrorDetails(
+        exception: error,
+        stack: stackTrace,
+        library: 'SIDIDI notification bootstrap',
+        context: ErrorDescription('while initializing local notifications'),
+      ),
+    );
+  }
 }
 
 Future<AuthRepository> _buildAuthRepository() async {
@@ -45,15 +65,19 @@ class SididiRoot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => AuthController(authRepository),
-      child: const SididiApp(),
+    return SididiApp(
+      authRepositoryFuture: Future<AuthRepository>.value(authRepository),
     );
   }
 }
 
 class SididiApp extends StatelessWidget {
-  const SididiApp({super.key});
+  const SididiApp({
+    required this.authRepositoryFuture,
+    super.key,
+  });
+
+  final Future<AuthRepository> authRepositoryFuture;
 
   @override
   Widget build(BuildContext context) {
@@ -61,13 +85,18 @@ class SididiApp extends StatelessWidget {
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
-      home: const SplashGate(),
+      home: SplashGate(authRepositoryFuture: authRepositoryFuture),
     );
   }
 }
 
 class SplashGate extends StatefulWidget {
-  const SplashGate({super.key});
+  const SplashGate({
+    required this.authRepositoryFuture,
+    super.key,
+  });
+
+  final Future<AuthRepository> authRepositoryFuture;
 
   @override
   State<SplashGate> createState() => _SplashGateState();
@@ -75,15 +104,32 @@ class SplashGate extends StatefulWidget {
 
 class _SplashGateState extends State<SplashGate> {
   bool _showSplash = true;
+  AuthController? _authController;
 
   @override
   void initState() {
     super.initState();
-    Future<void>.delayed(const Duration(milliseconds: 1850), () {
-      if (mounted) {
-        setState(() => _showSplash = false);
-      }
+    _prepareAuthentication();
+  }
+
+  Future<void> _prepareAuthentication() async {
+    final repository = await widget.authRepositoryFuture;
+    if (!mounted) return;
+
+    setState(() {
+      _authController = AuthController(repository);
     });
+  }
+
+  void _enterApp() {
+    if (_authController == null) return;
+    setState(() => _showSplash = false);
+  }
+
+  @override
+  void dispose() {
+    _authController?.dispose();
+    super.dispose();
   }
 
   @override
@@ -102,8 +148,16 @@ class _SplashGateState extends State<SplashGate> {
         );
       },
       child: _showSplash
-          ? const SplashPage(key: ValueKey('splash'))
-          : const AppGate(key: ValueKey('app-gate')),
+          ? SplashPage(
+              key: const ValueKey('splash'),
+              onEnter: _enterApp,
+              isPreparing: _authController == null,
+            )
+          : ChangeNotifierProvider<AuthController>.value(
+              key: const ValueKey('app-gate'),
+              value: _authController!,
+              child: const AppGate(),
+            ),
     );
   }
 }
@@ -118,6 +172,9 @@ class AppGate extends StatelessWidget {
     );
 
     return switch (status) {
+      AuthStatus.checkingSession => const Scaffold(
+          body: Center(child: CircularProgressIndicator()),
+        ),
       AuthStatus.unauthenticated => const AuthPage(),
       AuthStatus.authenticatedNeedsBaseline => const BaselinePage(),
       AuthStatus.authenticated => const HomePage(),

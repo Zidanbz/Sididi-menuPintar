@@ -4,6 +4,7 @@ const {
   normalizeString,
   validateRequiredString,
 } = require('../helper/validation');
+const { paginate } = require('../helper/pagination');
 const masterDataRepo = require('../repo/masterData.repo');
 
 const COLLECTION = 'educations';
@@ -36,8 +37,30 @@ async function listEducations(req, res) {
   if (req.query.category) {
     educations = educations.filter((item) => item.category === req.query.category);
   }
+  const search = normalizeString(req.query.search).toLowerCase();
+  const filter = normalizeString(req.query.filter).toLowerCase();
+  if (search) {
+    educations = educations.filter((item) =>
+      [
+        item.title,
+        item.excerpt,
+        item.content,
+        item.category,
+      ].join(' ').toLowerCase().includes(search),
+    );
+  }
+  if (filter) {
+    educations = educations.filter((item) => String(item.category || '').toLowerCase() === filter);
+  }
   educations.sort((left, right) => left.title.localeCompare(right.title));
-  return successResponse(res, 'Berhasil mengambil artikel edukasi', { educations });
+  const paged = paginate(educations, req.query, {
+    defaultLimit: educations.length || 25,
+    maxLimit: 100,
+  });
+  return successResponse(res, 'Berhasil mengambil artikel edukasi', {
+    educations: paged.data,
+    pagination: paged.pagination,
+  });
 }
 
 async function getEducation(req, res) {

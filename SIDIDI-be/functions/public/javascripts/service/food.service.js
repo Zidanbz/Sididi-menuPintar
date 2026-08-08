@@ -7,6 +7,7 @@ const {
   validateRequiredString,
 } = require('../helper/validation');
 const foodRepo = require('../repo/food.repo');
+const { paginate } = require('../helper/pagination');
 
 const CATEGORIES = [
   'makanan_pokok',
@@ -47,8 +48,27 @@ function foodPayload(body, adminUid) {
 }
 
 async function listFoods(req, res) {
-  const foods = await foodRepo.listActive();
-  return successResponse(res, 'Berhasil mengambil master makanan', { foods });
+  let foods = await foodRepo.listActive();
+  const search = normalizeString(req.query.search).toLowerCase();
+  const filter = normalizeString(req.query.filter).toLowerCase();
+  if (search) {
+    foods = foods.filter((food) =>
+      [
+        food.name,
+        food.category,
+        food.servingLabel,
+        food.servingUnit,
+      ].join(' ').toLowerCase().includes(search),
+    );
+  }
+  if (filter) {
+    foods = foods.filter((food) => String(food.category || '').toLowerCase() === filter);
+  }
+  const paged = paginate(foods, req.query, { defaultLimit: foods.length || 25, maxLimit: 100 });
+  return successResponse(res, 'Berhasil mengambil master makanan', {
+    foods: paged.data,
+    pagination: paged.pagination,
+  });
 }
 
 async function createFood(req, res) {

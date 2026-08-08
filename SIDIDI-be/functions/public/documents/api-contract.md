@@ -298,12 +298,23 @@ membuat dokumen `users/{uid}` dengan `role: admin` dan `isActive: true`.
 Kategori makanan: `makanan_pokok`, `lauk`, `sayur`, `buah`, `minuman`, dan
 `camilan`.
 
+Seed `npm run seed:resep` menambahkan master makanan dari
+`resep/Tabel komposisi pangan.xlsx`. Response `GET /foods` dapat menyertakan field
+nutrisi opsional seperti `proteinGram`, `fatGram`, `carbohydrateGram`,
+`fiberGram`, `potassiumMg`, dan metadata sumber `sourceCode`, `sourceName`,
+serta `sourceCategory`.
+
 ## Rekomendasi
 
 - `GET /recommendations` - Public, mengambil rekomendasi aktif pada masa berlaku.
 - `POST /recommendations` - Admin, membuat rekomendasi.
 - `PUT /recommendations/:id` - Admin, memperbarui rekomendasi.
 - `DELETE /recommendations/:id` - Admin, menonaktifkan rekomendasi.
+
+Seed `npm run seed:resep` menambahkan 7 rekomendasi menu hipertensi dari
+`resep/Tambahan Menu 7 hari.docx`. Setiap dokumen berisi ringkasan harian di
+`description` dan detail sarapan, makan siang, makan malam, belanja, serta
+catatan rendah garam di `items`.
 
 ## Edukasi
 
@@ -330,6 +341,16 @@ request create/update resep.
 Status: Public
 
 Mengambil seluruh resep aktif.
+
+Seed `npm run seed:resep` juga menambahkan 48 menu dari
+`resep/REVISI SIKLUS MENU 8 HARI.xlsx`. Resep hasil seed memiliki komponen menu di
+`ingredients`, metadata `cycleDay`, `cycleMeal`, `servingTime`, dan gambar dari
+aset seed resep yang sudah ada.
+
+Seed yang sama menambahkan 12 resep dari `resep/gambar dan resep.docx` dengan
+gambar hasil ekstraksi dokumen, metadata `sourceName`, dan `sourceReferences`
+untuk resep yang detailnya dilengkapi dari referensi internet. Menu DOCX diberi
+`cycleDay: 9` agar tampil sebagai Hari 9 setelah siklus menu 8 hari.
 
 ### GET /recipes/:id
 

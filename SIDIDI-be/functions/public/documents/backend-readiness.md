@@ -28,8 +28,12 @@ npm audit --omit=dev
 
 ```bash
 npm run seed:foods
+npm run seed:resep
 npm run bootstrap-admin -- admin@example.com "Nama Admin"
 ```
+
+`npm run seed:resep` juga menambahkan rekomendasi 7 hari dari
+`resep/Tambahan Menu 7 hari.docx` ke collection `recommendations`.
 
 Jika akun Firebase Authentication belum ada, tambahkan password sebagai argumen
 terakhir agar script membuat akun sekaligus.
@@ -53,4 +57,5 @@ Verifikasi terakhir:
 - Konfigurasi JSON valid.
 - Tidak ada vulnerability high atau critical pada production dependency.
 - Function production revision `sididiapi-00002-pog` aktif.
-- Seed production berisi 7 master makanan awal.
+- Seed awal tersedia untuk 7 master makanan demo, 1.146 komposisi pangan dari Excel,
+  48 menu siklus 8 hari dari Excel, dan 12 resep dari DOCX.

@@ -225,6 +225,10 @@ Progress terbaru:
 - Google Services Gradle plugin dipasang agar `android/app/google-services.json` diproses oleh build Android.
 - UI mobile dipoles lagi agar lebih eye-catching: theme app, auth, baseline onboarding, hero Beranda, kartu Catatan, dan bottom navigation.
 - Hero besar auth dipindahkan menjadi splash screen animasi smooth.
+- Splash screen mobile diperbarui menjadi landing sebelum login dengan logo SIDIDI, logo institusi dari `assets/logo/LOGO-LOGO.png`, identitas penelitian, dan tombol eksplisit `Masuk Aplikasi`.
+- Build Android pada SSD ExFAT diperbaiki dengan mengarahkan `SIDIDI-fe/build` ke cache internal macOS dan menyediakan wrapper `SIDIDI-fe/tool/flutter_exfat.sh` untuk mencegah resource AppleDouble `._*` masuk ke output Gradle.
+- Startup mobile diperbaiki agar splash SIDIDI dirender segera sementara Firebase/session disiapkan di background; plugin notifikasi diinisialisasi setelah frame pertama dan izin baru diminta secara kontekstual saat user mengaktifkan Pengingat Harian.
+- Cache Next.js/Turbopack pada SSD ExFAT diperbaiki dengan pre-script `SIDIDI-web/tools/prepare-next-cache.mjs` yang mengarahkan `.next` ke cache internal macOS dan membackup cache lama sebelum `dev` atau `build`.
 - Hero besar Beranda dihapus agar aplikasi terasa lebih compact dan langsung menampilkan kartu kesehatan utama.
 - Auth mobile default masuk ke mode login dan memakai akun dummy `s@gmail.com` dengan password `zxczxc`.
 - Catatan mobile diubah menjadi fokus input makanan, sisa batas garam/kalori/gula/nutrisi, dan rekomendasi resep dari folder `resep`.
@@ -238,6 +242,13 @@ Progress terbaru:
 - Lingkaran persentase skor kesehatan pada overlay dikembalikan ke gaya ring score sebelumnya, bukan lingkaran hijau solid.
 - Overlay skor kesehatan dirapikan agar berada di cross gap tengah, tidak menutup teks/progress kartu, dan border-nya terasa menyatu dengan kartu batas harian.
 - Revisi APK mobile dilakukan: skor kesehatan dashboard dihapus, hero `Catat makan dulu` di Catatan dihapus, appbar dirapikan, background dibuat lebih hidup, dan tab Perkembangan diganti menjadi kartu kategori 2x2.
+- Dua file Excel di folder `resep` diimplementasikan ke backend sebagai seed data.
+- `resep/Tabel komposisi pangan.xlsx` diekstrak menjadi `seed-food-composition.json` berisi 1.146 master makanan/komposisi pangan per 100 gram BDD.
+- `resep/REVISI SIKLUS MENU 8 HARI.xlsx` diekstrak menjadi `seed-cycle-recipes.json` berisi 48 menu siklus 8 hari untuk collection `recipes`.
+- Script backend `npm run seed:resep` ditambahkan untuk seed master makanan dan resep Excel secara idempotent ke Firestore.
+- `resep/gambar dan resep.docx` diekstrak menjadi `seed-docx-recipes.json` berisi 12 resep baru beserta 12 gambar yang diunggah lewat script `seed:resep`.
+- Resep DOCX yang awalnya minim detail dilengkapi bahan dan langkah memasak dari referensi internet, lalu dokumen Firestore terkait diperbarui tanpa membuat duplikat.
+- Menu baru dari DOCX diberi metadata `cycleDay: 9` sehingga tampil sebagai tab Hari 9 setelah siklus menu Hari 8 di aplikasi.
 - Background hitam di belakang bottom navigation diperbaiki dengan memberi base color pada `Scaffold` dan membungkus bottom navigation memakai `AppBackground`.
 - Flow input makanan FE dibuat untuk tombol Pagi, Siang, Malam, dan Camilan dengan bottom sheet pemilihan makanan, pengaturan porsi, catatan, preview kalori/garam/gula, dan ringkasan makanan tersimpan.
 - Flow input makanan FE diperbarui menjadi search dan multi-select; satu waktu makan dapat berisi beberapa makanan dengan porsi berbeda dan total nutrisi gabungan.
@@ -1579,3 +1590,14 @@ Catatan implementasi:
 - Tes API Gemini lokal menunjukkan key aktif saat ini terkena `429 RESOURCE_EXHAUSTED` karena prepayment credits habis.
 - User diberi arahan untuk memilih hanya makanan yang benar-benar ada di foto atau memakai pencarian manual.
 - `flutter analyze`, `flutter test`, `npm run check`, dan backend Jest 30 test berhasil.
+
+## Dokumentasi Tambahan Menu 7 Hari dan Lupa Password
+
+- Fitur lupa password mobile sudah terhubung ke Firebase Auth saat app memakai `FirebaseBackendAuthRepository`.
+- Tombol `Lupa password?` membuka bottom sheet reset dan memanggil `sendPasswordResetEmail`.
+- Jika Firebase gagal inisialisasi dan app masuk `LocalDemoAuthRepository`, reset password hanya simulasi demo/offline.
+- `resep/Tambahan Menu 7 hari.docx` sudah diekstrak menjadi seed rekomendasi harian.
+- File seed baru: `SIDIDI-be/functions/public/documents/seed-seven-day-recommendations.json`.
+- `npm run seed:resep` sekarang ikut menambahkan 7 dokumen `recommendations` dari menu hipertensi 7 hari.
+- Seed production berhasil dijalankan dengan hasil `{ foods: 0, recipes: 0, recommendations: 7 }`.
+- Endpoint production `/recommendations` terverifikasi mengembalikan 9 rekomendasi aktif: 2 rekomendasi lama dan 7 menu hipertensi baru.

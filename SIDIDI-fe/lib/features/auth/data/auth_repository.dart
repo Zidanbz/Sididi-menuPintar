@@ -5,6 +5,8 @@ import '../domain/baseline_payload.dart';
 import '../domain/user_profile.dart';
 
 abstract class AuthRepository {
+  Future<UserProfile?> restoreSession();
+
   Future<UserProfile> register({
     required String fullName,
     required String email,
@@ -39,6 +41,22 @@ class FirebaseBackendAuthRepository implements AuthRepository {
 
   final FirebaseAuth _firebaseAuth;
   final ApiClient _apiClient;
+
+  @override
+  Future<UserProfile?> restoreSession() async {
+    if (_firebaseAuth.currentUser == null) {
+      return null;
+    }
+
+    try {
+      final token = await _idToken();
+      final response = await _apiClient.get('/auth/me', token: token);
+      return _userFromResponse(response);
+    } catch (_) {
+      await _firebaseAuth.signOut();
+      return null;
+    }
+  }
 
   @override
   Future<UserProfile> register({
@@ -133,6 +151,11 @@ class FirebaseBackendAuthRepository implements AuthRepository {
 
 class LocalDemoAuthRepository implements AuthRepository {
   UserProfile? _profile;
+
+  @override
+  Future<UserProfile?> restoreSession() async {
+    return _profile;
+  }
 
   @override
   Future<UserProfile> register({

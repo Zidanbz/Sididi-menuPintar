@@ -8,8 +8,20 @@ class NotificationService {
   static final instance = NotificationService._();
   static const reminderId = 1001;
   final _plugin = FlutterLocalNotificationsPlugin();
+  Future<void>? _initialization;
+  bool _isInitialized = false;
 
-  Future<void> initialize() async {
+  Future<void> initialize() {
+    if (_isInitialized) {
+      return Future<void>.value();
+    }
+
+    return _initialization ??= _initialize().whenComplete(() {
+      _initialization = null;
+    });
+  }
+
+  Future<void> _initialize() async {
     tz.initializeTimeZones();
     tz.setLocalLocation(tz.getLocation('Asia/Makassar'));
     await _plugin.initialize(
@@ -18,20 +30,40 @@ class NotificationService {
         iOS: DarwinInitializationSettings(),
       ),
     );
-    await _plugin
-        .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
-        ?.requestNotificationsPermission();
-    await _plugin
-        .resolvePlatformSpecificImplementation<
-            IOSFlutterLocalNotificationsPlugin>()
-        ?.requestPermissions(alert: true, badge: true, sound: true);
+    _isInitialized = true;
   }
 
-  Future<void> scheduleDailyReminder({
+  Future<bool> requestPermissions() async {
+    await initialize();
+
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if (android != null) {
+      return await android.requestNotificationsPermission() ?? false;
+    }
+
+    final iOS = _plugin.resolvePlatformSpecificImplementation<
+        IOSFlutterLocalNotificationsPlugin>();
+    if (iOS != null) {
+      return await iOS.requestPermissions(
+            alert: true,
+            badge: true,
+            sound: true,
+          ) ??
+          false;
+    }
+
+    return true;
+  }
+
+  Future<bool> scheduleDailyReminder({
     required int hour,
     required int minute,
   }) async {
+    if (!await requestPermissions()) {
+      return false;
+    }
+
     await _plugin.cancel(id: reminderId);
     final now = tz.TZDateTime.now(tz.local);
     var scheduled = tz.TZDateTime(
@@ -63,7 +95,11 @@ class NotificationService {
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
     );
+    return true;
   }
 
-  Future<void> cancelDailyReminder() => _plugin.cancel(id: reminderId);
+  Future<void> cancelDailyReminder() async {
+    await initialize();
+    await _plugin.cancel(id: reminderId);
+  }
 }

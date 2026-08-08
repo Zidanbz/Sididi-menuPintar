@@ -5,18 +5,22 @@ import '../domain/baseline_payload.dart';
 import '../domain/user_profile.dart';
 
 enum AuthStatus {
+  checkingSession,
   unauthenticated,
   authenticatedNeedsBaseline,
   authenticated,
 }
 
 class AuthController extends ChangeNotifier {
-  AuthController(this._repository);
+  AuthController(this._repository) {
+    restoreSession();
+  }
 
   final AuthRepository _repository;
 
   UserProfile? _user;
   bool _isLoading = false;
+  bool _hasCheckedSession = false;
   String? _errorMessage;
 
   UserProfile? get user => _user;
@@ -24,6 +28,10 @@ class AuthController extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
 
   AuthStatus get status {
+    if (!_hasCheckedSession) {
+      return AuthStatus.checkingSession;
+    }
+
     final current = _user;
 
     if (current == null) {
@@ -35,6 +43,22 @@ class AuthController extends ChangeNotifier {
     }
 
     return AuthStatus.authenticated;
+  }
+
+  Future<void> restoreSession() async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      _user = await _repository.restoreSession();
+    } catch (_) {
+      _user = null;
+    } finally {
+      _hasCheckedSession = true;
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 
   Future<void> register({
@@ -85,18 +109,14 @@ class AuthController extends ChangeNotifier {
     return updated;
   }
 
-  Future<bool> sendPasswordResetEmail(String email) async {
-    var sent = false;
-    await _run(() async {
-      await _repository.sendPasswordResetEmail(email);
-      sent = true;
-    });
-    return sent;
+  Future<void> sendPasswordResetEmail(String email) {
+    return _repository.sendPasswordResetEmail(email);
   }
 
   Future<void> signOut() async {
     await _repository.signOut();
     _user = null;
+    _hasCheckedSession = true;
     _errorMessage = null;
     notifyListeners();
   }

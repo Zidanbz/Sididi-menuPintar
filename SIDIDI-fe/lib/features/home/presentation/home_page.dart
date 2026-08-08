@@ -267,9 +267,12 @@ class _HomePageState extends State<HomePage> {
               replacing!.backendId!, log.toBackend());
       if (!mounted) return;
       final synced = FoodLogDraft.fromBackend(result);
+      final nextLog = synced.hasDetailedNutrition || !log.hasDetailedNutrition
+          ? synced
+          : log.copyWith(backendId: synced.backendId);
       setState(() {
         final index = _foodLogs.indexOf(log);
-        if (index >= 0) _foodLogs[index] = synced;
+        if (index >= 0) _foodLogs[index] = nextLog;
       });
       _persistLocalData();
     } catch (_) {
@@ -426,13 +429,14 @@ class WellnessHomeTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final todayLogs = _logsForToday(foodLogs);
+    final targets = NutritionTargets.forAge(auth.user?.age);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 14, 18, 18),
       children: [
         AppHeader(title: 'Selamat Pagi, ${_firstName(auth.user?.fullName)}'),
         const SizedBox(height: 14),
-        HypertensionLimitPanel(foodLogs: todayLogs),
+        HypertensionLimitPanel(foodLogs: todayLogs, targets: targets),
         const SizedBox(height: 12),
         HomeFoodShortcutPanel(
           foodLogs: todayLogs,
@@ -744,11 +748,17 @@ class _ProgressTabState extends State<ProgressTab> {
     final scopedLogs = _weekly
         ? _logsForLastSevenDays(widget.foodLogs)
         : _logsForToday(widget.foodLogs);
-    final items = _buildProgressItems(scopedLogs, days: _weekly ? 7 : 1);
+    final targets = NutritionTargets.forAge(widget.auth.user?.age);
+    final items = _buildProgressItems(
+      scopedLogs,
+      targets: targets,
+      days: _weekly ? 7 : 1,
+    );
     final selected = items[_selectedIndex];
     final trend = _buildIntakeTrend(
       widget.foodLogs,
       selected.kind,
+      targets: targets,
       isWeekly: _weekly,
     );
 
@@ -842,22 +852,18 @@ class IntakeProgressData {
 
 List<IntakeProgressData> _buildProgressItems(
   List<FoodLogDraft> foodLogs, {
+  required NutritionTargets targets,
   required int days,
 }) {
   final safeDays = math.max(1, days);
-  final calorieTarget = 1800 * safeDays;
-  final saltTarget = 2 * safeDays;
-  final sugarTarget = 25 * safeDays;
+  final calorieTarget = targets.calories * safeDays;
+  final sodiumTarget = targets.sodiumMg * safeDays;
+  final sugarTarget = targets.sugarGram * safeDays;
   final calories = foodLogs.totalCalories;
-  final salt = foodLogs.totalSaltGram;
+  final sodium = foodLogs.totalSodiumMg;
   final sugar = foodLogs.totalSugarGram;
-  final uniqueMeals = foodLogs
-      .map((log) =>
-          '${_dateKey(log.recordedDate)}-${_mealCategory(log.mealTitle)}')
-      .toSet()
-      .length;
-  final nutrition =
-      foodLogs.isEmpty ? 0.0 : (uniqueMeals / (safeDays * 4)).clamp(0.0, 1.0);
+  final nutrition = _nutritionCompleteness(foodLogs, targets, days: safeDays);
+  final dailyScore = _dailyNutritionStatus(foodLogs, targets);
 
   return [
     IntakeProgressData(
@@ -865,30 +871,39 @@ List<IntakeProgressData> _buildProgressItems(
       title: 'Kalori',
       value: '$calories',
       unit: 'kkal',
-      target:
-          safeDays == 1 ? 'Target 1.800 kkal' : 'Target $calorieTarget kkal',
-      progress: (calories / calorieTarget).clamp(0, 1).toDouble(),
+      target: safeDays == 1
+          ? 'Target ${targets.calories} kkal'
+          : 'Target $calorieTarget kkal',
+      progress: (calories / calorieTarget).clamp(0, 1.2).toDouble(),
       icon: Icons.local_fire_department_outlined,
       color: const Color(0xFFE85D4F),
       notes: [
-        'Sarapan bubur manado lebih ringan.',
-        'Pilih ubi atau singkong rebus untuk karbo kompleks.',
-        'Hindari gorengan tepung dan makanan cepat saji.',
+        'Target mengikuti AKG perempuan ${targets.ageGroup}.',
+        calories < calorieTarget * .7
+            ? 'Kalori masih rendah; tambahkan ubi, nasi, oatmeal, atau sumber energi sehat.'
+            : calories > calorieTarget * 1.1
+                ? 'Kalori melewati rentang ideal; kurangi porsi gorengan dan minuman manis.'
+                : 'Kalori berada di rentang yang baik untuk hari ini.',
       ],
     ),
     IntakeProgressData(
       kind: IntakeMetric.salt,
       title: 'Garam',
-      value: salt.toStringAsFixed(2),
-      unit: 'g terpakai',
-      target: safeDays == 1 ? 'Batas 2g/hari' : 'Batas ${saltTarget}g/7 hari',
-      progress: (salt / saltTarget).clamp(0, 1).toDouble(),
+      value: sodium.round().toString(),
+      unit: 'mg natrium',
+      target: safeDays == 1
+          ? 'Batas ${targets.sodiumMg.round()} mg/hari'
+          : 'Batas ${sodiumTarget.round()} mg/7 hari',
+      progress: (sodium / sodiumTarget).clamp(0, 1.2).toDouble(),
       icon: Icons.water_drop_outlined,
       color: const Color(0xFF005447),
       notes: [
-        'Gunakan bawang putih, jahe, atau jeruk nipis.',
-        'Hindari penyedap rasa dan ikan asin.',
-        'Cek label: pilih <140mg natrium per porsi.',
+        sodium <= sodiumTarget * .8
+            ? 'Natrium masih hijau, pertahankan pilihan rendah garam.'
+            : sodium <= sodiumTarget
+                ? 'Natrium mulai mendekati batas; jangan tambah penyedap atau saus asin.'
+                : 'Natrium tinggi; kurangi makanan asin dan makanan kemasan.',
+        'Gunakan bawang putih, jahe, serai, tomat, atau jeruk nipis untuk memperkuat rasa.',
       ],
     ),
     IntakeProgressData(
@@ -896,14 +911,17 @@ List<IntakeProgressData> _buildProgressItems(
       title: 'Gula',
       value: sugar.toStringAsFixed(1),
       unit: 'g',
-      target: safeDays == 1 ? 'Batas 25g/hari' : 'Batas ${sugarTarget}g/7 hari',
-      progress: (sugar / sugarTarget).clamp(0, 1).toDouble(),
+      target: safeDays == 1
+          ? 'Batas ${targets.sugarGram.round()}g/hari'
+          : 'Batas ${sugarTarget.round()}g/7 hari',
+      progress: (sugar / sugarTarget).clamp(0, 1.2).toDouble(),
       icon: Icons.cookie_outlined,
       color: const Color(0xFFC94B56),
       notes: [
-        'Batasi teh/kopi manis.',
-        'Ganti minuman kemasan dengan air putih.',
-        'Buah tinggi kalium seperti pisang tetap lebih baik.',
+        sugar <= sugarTarget
+            ? 'Gula masih dalam batas SIDIDI.'
+            : 'Gula melewati batas; batasi teh/kopi manis dan minuman kemasan.',
+        'Pilih air putih dan buah utuh dibanding minuman manis.',
       ],
     ),
     IntakeProgressData(
@@ -911,19 +929,17 @@ List<IntakeProgressData> _buildProgressItems(
       title: 'Nutrisi',
       value: foodLogs.isEmpty
           ? 'Belum ada'
-          : nutrition >= .75
-              ? 'Baik'
-              : '${(nutrition * 100).round()}%',
+          : nutrition >= .8
+              ? 'Cukup'
+              : '${(nutrition * 5).round()}/5',
       unit: '',
-      target: safeDays == 1 ? 'Lengkapi 4 waktu makan' : 'Kelengkapan 7 hari',
+      target: safeDays == 1
+          ? dailyScore.title
+          : 'Rata-rata protein, karbo, lemak, serat, kalium',
       progress: nutrition.toDouble(),
       icon: Icons.eco_outlined,
       color: const Color(0xFF2D7DD2),
-      notes: [
-        'Bayam, kangkung, sawi, dan brokoli tinggi kalium.',
-        'Tempe dan tahu baik bila direbus/kukus.',
-        'Ikan kembung dan layang baik bila dibakar/rebus.',
-      ],
+      notes: _nutritionNotes(foodLogs, targets),
     ),
   ];
 }
@@ -1861,44 +1877,71 @@ class _RecommendationPanelState extends State<RecommendationPanel> {
               separatorBuilder: (_, __) => const SizedBox(width: 10),
               itemBuilder: (context, index) {
                 final item = widget.recommendations[index];
-                return Container(
-                  width: 260,
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFD9F4E5),
+                return Material(
+                  color: const Color(0xFFD9F4E5),
+                  borderRadius: BorderRadius.circular(18),
+                  child: InkWell(
                     borderRadius: BorderRadius.circular(18),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontWeight: FontWeight.w900),
+                    onTap: () => _showRecommendationDetail(context, item),
+                    child: Container(
+                      width: 260,
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontWeight: FontWeight.w900),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            item.description,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(0xFF52635D),
+                              fontSize: 11,
+                              height: 1.35,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const Spacer(),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  item.mealCategory.replaceAll('_', ' '),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: Color(0xFF08725D),
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              const Text(
+                                'Lihat detail',
+                                style: TextStyle(
+                                  color: Color(0xFF005447),
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                              const SizedBox(width: 3),
+                              const Icon(
+                                Icons.open_in_new_rounded,
+                                size: 13,
+                                color: Color(0xFF005447),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 5),
-                      Text(
-                        item.description,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Color(0xFF52635D),
-                          fontSize: 11,
-                          height: 1.35,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        item.mealCategory.replaceAll('_', ' '),
-                        style: const TextStyle(
-                          color: Color(0xFF08725D),
-                          fontSize: 10,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 );
               },
@@ -1906,6 +1949,146 @@ class _RecommendationPanelState extends State<RecommendationPanel> {
           ),
         ),
       ],
+    );
+  }
+
+  void _showRecommendationDetail(
+    BuildContext context,
+    RecommendationData item,
+  ) {
+    showDialog<void>(
+      context: context,
+      builder: (context) {
+        return Dialog(
+          insetPadding:
+              const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              item.title,
+                              style: const TextStyle(
+                                color: Color(0xFF005447),
+                                fontSize: 18,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              item.mealCategory.replaceAll('_', ' '),
+                              style: const TextStyle(
+                                color: Color(0xFF66726D),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Tutup',
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(Icons.close_rounded),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    item.description,
+                    style: const TextStyle(
+                      color: Color(0xFF52635D),
+                      height: 1.45,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  if (item.items.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    Flexible(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            for (final detail in item.items) ...[
+                              _RecommendationDetailTile(detail: detail),
+                              const SizedBox(height: 8),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: FilledButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Mengerti'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _RecommendationDetailTile extends StatelessWidget {
+  const _RecommendationDetailTile({required this.detail});
+
+  final RecommendationItemData detail;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF2FBF6),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFD9EFE6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            detail.label,
+            style: const TextStyle(
+              color: Color(0xFF005447),
+              fontSize: 12,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          if (detail.value.isNotEmpty) ...[
+            const SizedBox(height: 5),
+            Text(
+              detail.value,
+              style: const TextStyle(
+                color: Color(0xFF52635D),
+                fontSize: 12,
+                height: 1.4,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
@@ -2233,21 +2416,97 @@ class FoodShortcutTile extends StatelessWidget {
   }
 }
 
+class NutritionTargets {
+  const NutritionTargets({
+    required this.ageGroup,
+    required this.calories,
+    required this.proteinGram,
+    required this.fatGram,
+    required this.carbohydrateGram,
+    required this.fiberGram,
+    required this.waterMl,
+    required this.potassiumMg,
+    required this.sodiumMg,
+    this.sugarGram = 50,
+  });
+
+  final String ageGroup;
+  final int calories;
+  final double proteinGram;
+  final double fatGram;
+  final double carbohydrateGram;
+  final double fiberGram;
+  final double waterMl;
+  final double potassiumMg;
+  final double sodiumMg;
+  final double sugarGram;
+
+  static NutritionTargets forAge(int? age) {
+    final safeAge = age ?? 50;
+    if (safeAge >= 65) {
+      return const NutritionTargets(
+        ageGroup: '65-80 tahun',
+        calories: 1550,
+        proteinGram: 58,
+        fatGram: 45,
+        carbohydrateGram: 230,
+        fiberGram: 22,
+        waterMl: 1550,
+        potassiumMg: 4700,
+        sodiumMg: 1200,
+      );
+    }
+    if (safeAge >= 50) {
+      return const NutritionTargets(
+        ageGroup: '50-64 tahun',
+        calories: 1800,
+        proteinGram: 60,
+        fatGram: 50,
+        carbohydrateGram: 280,
+        fiberGram: 25,
+        waterMl: 2350,
+        potassiumMg: 4700,
+        sodiumMg: 1400,
+      );
+    }
+    return const NutritionTargets(
+      ageGroup: '30-49 tahun',
+      calories: 2150,
+      proteinGram: 60,
+      fatGram: 60,
+      carbohydrateGram: 340,
+      fiberGram: 30,
+      waterMl: 2350,
+      potassiumMg: 4700,
+      sodiumMg: 1500,
+    );
+  }
+}
+
 class HypertensionLimitPanel extends StatelessWidget {
-  const HypertensionLimitPanel({required this.foodLogs, super.key});
+  const HypertensionLimitPanel({
+    required this.foodLogs,
+    required this.targets,
+    super.key,
+  });
 
   final List<FoodLogDraft> foodLogs;
+  final NutritionTargets targets;
 
   @override
   Widget build(BuildContext context) {
-    final saltUsed = foodLogs.totalSaltGram;
+    final sodiumUsed = foodLogs.totalSodiumMg;
     final caloriesUsed = foodLogs.totalCalories;
     final sugarUsed = foodLogs.totalSugarGram;
-    final saltRemaining = math.max(0, 2 - saltUsed);
-    final calorieRemaining = math.max(0, 1800 - caloriesUsed);
-    final sugarRemaining = math.max(0, 25 - sugarUsed);
-    final nutritionScore =
-        foodLogs.isEmpty ? 0.0 : math.min(1.0, .45 + foodLogs.length * .12);
+    final sodiumRemaining = math.max(0, targets.sodiumMg - sodiumUsed);
+    final calorieRemaining = math.max(0, targets.calories - caloriesUsed);
+    final sugarRemaining = math.max(0, targets.sugarGram - sugarUsed);
+    final nutritionScore = _nutritionCompleteness(foodLogs, targets);
+    final nutritionLabel = foodLogs.isEmpty
+        ? 'Belum ada'
+        : nutritionScore >= .8
+            ? 'Cukup'
+            : '${(nutritionScore * 5).round()}/5';
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -2267,9 +2526,9 @@ class HypertensionLimitPanel extends StatelessWidget {
               Expanded(
                 child: LimitMiniCard(
                   title: 'Garam',
-                  value: '${saltRemaining.toStringAsFixed(2)}g',
-                  subtitle: 'sisa dari 2g',
-                  progress: (saltUsed / 2).clamp(0, 1),
+                  value: '${sodiumRemaining.round()}',
+                  subtitle: 'mg natrium sisa',
+                  progress: (sodiumUsed / targets.sodiumMg).clamp(0, 1),
                   color: const Color(0xFF005447),
                   icon: Icons.water_drop_outlined,
                 ),
@@ -2279,8 +2538,8 @@ class HypertensionLimitPanel extends StatelessWidget {
                 child: LimitMiniCard(
                   title: 'Kalori',
                   value: '$calorieRemaining',
-                  subtitle: 'kkal sisa',
-                  progress: (caloriesUsed / 1800).clamp(0, 1),
+                  subtitle: 'kkal sisa dari ${targets.calories}',
+                  progress: (caloriesUsed / targets.calories).clamp(0, 1),
                   color: const Color(0xFFE85D4F),
                   icon: Icons.local_fire_department_outlined,
                 ),
@@ -2294,8 +2553,8 @@ class HypertensionLimitPanel extends StatelessWidget {
                 child: LimitMiniCard(
                   title: 'Gula',
                   value: '${sugarRemaining.toStringAsFixed(1)}g',
-                  subtitle: 'sisa',
-                  progress: (sugarUsed / 25).clamp(0, 1),
+                  subtitle: 'sisa dari ${targets.sugarGram.round()}g',
+                  progress: (sugarUsed / targets.sugarGram).clamp(0, 1),
                   color: const Color(0xFFC94B56),
                   icon: Icons.cookie_outlined,
                 ),
@@ -2304,8 +2563,9 @@ class HypertensionLimitPanel extends StatelessWidget {
               Expanded(
                 child: LimitMiniCard(
                   title: 'Nutrisi',
-                  value: foodLogs.isEmpty ? 'Belum ada' : 'Baik',
-                  subtitle: foodLogs.isEmpty ? 'mulai catat' : 'menu beragam',
+                  value: nutritionLabel,
+                  subtitle:
+                      foodLogs.isEmpty ? 'mulai catat' : 'protein-serat-kalium',
                   progress: nutritionScore,
                   color: const Color(0xFF2D7DD2),
                   icon: Icons.eco_outlined,
@@ -2400,6 +2660,11 @@ class FoodItem {
     required this.saltGram,
     required this.sugarGram,
     required this.tag,
+    this.proteinGram = 0,
+    this.fatGram = 0,
+    this.carbohydrateGram = 0,
+    this.fiberGram = 0,
+    this.potassiumMg = 0,
     this.confidence,
     this.source,
   });
@@ -2409,6 +2674,11 @@ class FoodItem {
   final int calories;
   final double saltGram;
   final double sugarGram;
+  final double proteinGram;
+  final double fatGram;
+  final double carbohydrateGram;
+  final double fiberGram;
+  final double potassiumMg;
   final String tag;
   final double? confidence;
   final String? source;
@@ -2420,6 +2690,11 @@ class FoodItem {
       calories: (json['caloriesKcal'] as num? ?? 0).round(),
       saltGram: (json['sodiumMg'] as num? ?? 0).toDouble() / 400,
       sugarGram: (json['sugarGram'] as num? ?? 0).toDouble(),
+      proteinGram: (json['proteinGram'] as num? ?? 0).toDouble(),
+      fatGram: (json['fatGram'] as num? ?? 0).toDouble(),
+      carbohydrateGram: (json['carbohydrateGram'] as num? ?? 0).toDouble(),
+      fiberGram: (json['fiberGram'] as num? ?? 0).toDouble(),
+      potassiumMg: (json['potassiumMg'] as num? ?? 0).toDouble(),
       tag: _foodCategoryLabel(json['category']?.toString()),
     );
   }
@@ -2433,6 +2708,11 @@ class FoodItem {
       calories: (json['caloriesKcal'] as num? ?? 0).round(),
       saltGram: (json['sodiumMg'] as num? ?? 0).toDouble() / 400,
       sugarGram: (json['sugarGram'] as num? ?? 0).toDouble(),
+      proteinGram: (json['proteinGram'] as num? ?? 0).toDouble(),
+      fatGram: (json['fatGram'] as num? ?? 0).toDouble(),
+      carbohydrateGram: (json['carbohydrateGram'] as num? ?? 0).toDouble(),
+      fiberGram: (json['fiberGram'] as num? ?? 0).toDouble(),
+      potassiumMg: (json['potassiumMg'] as num? ?? 0).toDouble(),
       tag: isAi ? 'AI' : _foodCategoryLabel(json['category']?.toString()),
       confidence: (json['confidence'] as num? ?? 0).toDouble(),
       source: source,
@@ -2446,6 +2726,11 @@ class FoodItem {
       calories: (json['calories'] as num? ?? 0).round(),
       saltGram: (json['saltGram'] as num? ?? 0).toDouble(),
       sugarGram: (json['sugarGram'] as num? ?? 0).toDouble(),
+      proteinGram: (json['proteinGram'] as num? ?? 0).toDouble(),
+      fatGram: (json['fatGram'] as num? ?? 0).toDouble(),
+      carbohydrateGram: (json['carbohydrateGram'] as num? ?? 0).toDouble(),
+      fiberGram: (json['fiberGram'] as num? ?? 0).toDouble(),
+      potassiumMg: (json['potassiumMg'] as num? ?? 0).toDouble(),
       tag: json['tag']?.toString() ?? 'Tersimpan',
       confidence: (json['confidence'] as num?)?.toDouble(),
       source: json['source']?.toString(),
@@ -2458,6 +2743,11 @@ class FoodItem {
         'calories': calories,
         'saltGram': saltGram,
         'sugarGram': sugarGram,
+        'proteinGram': proteinGram,
+        'fatGram': fatGram,
+        'carbohydrateGram': carbohydrateGram,
+        'fiberGram': fiberGram,
+        'potassiumMg': potassiumMg,
         'tag': tag,
         'confidence': confidence,
         'source': source,
@@ -2487,8 +2777,46 @@ class FoodLogDraft {
       items.fold(0, (total, item) => total + item.calories);
   double get totalSaltGram =>
       items.fold(0, (total, item) => total + item.saltGram);
+  double get totalSodiumMg =>
+      items.fold(0, (total, item) => total + item.sodiumMg);
   double get totalSugarGram =>
       items.fold(0, (total, item) => total + item.sugarGram);
+  double get totalProteinGram =>
+      items.fold(0, (total, item) => total + item.proteinGram);
+  double get totalFatGram =>
+      items.fold(0, (total, item) => total + item.fatGram);
+  double get totalCarbohydrateGram =>
+      items.fold(0, (total, item) => total + item.carbohydrateGram);
+  double get totalFiberGram =>
+      items.fold(0, (total, item) => total + item.fiberGram);
+  double get totalPotassiumMg =>
+      items.fold(0, (total, item) => total + item.potassiumMg);
+  bool get hasDetailedNutrition =>
+      totalProteinGram > 0 ||
+      totalFatGram > 0 ||
+      totalCarbohydrateGram > 0 ||
+      totalFiberGram > 0 ||
+      totalPotassiumMg > 0;
+
+  FoodLogDraft copyWith({
+    String? backendId,
+    FoodPhotoScan? photoScan,
+    String? mealTitle,
+    String? mealSubtitle,
+    List<FoodLogItem>? items,
+    String? note,
+    DateTime? recordedDate,
+  }) {
+    return FoodLogDraft(
+      backendId: backendId ?? this.backendId,
+      photoScan: photoScan ?? this.photoScan,
+      mealTitle: mealTitle ?? this.mealTitle,
+      mealSubtitle: mealSubtitle ?? this.mealSubtitle,
+      items: items ?? this.items,
+      note: note ?? this.note,
+      recordedDate: recordedDate ?? this.recordedDate,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         'backendId': backendId,
@@ -2520,6 +2848,11 @@ class FoodLogDraft {
                 'caloriesKcal': item.food.calories,
                 'sodiumMg': (item.food.saltGram * 400).round(),
                 'sugarGram': item.food.sugarGram,
+                'proteinGram': item.food.proteinGram,
+                'fatGram': item.food.fatGram,
+                'carbohydrateGram': item.food.carbohydrateGram,
+                'fiberGram': item.food.fiberGram,
+                'potassiumMg': item.food.potassiumMg,
               })
           .toList(),
     };
@@ -2580,6 +2913,11 @@ class FoodLogDraft {
           calories: (value['caloriesKcal'] as num? ?? 0).round(),
           saltGram: (value['sodiumMg'] as num? ?? 0).toDouble() / 400,
           sugarGram: (value['sugarGram'] as num? ?? 0).toDouble(),
+          proteinGram: (value['proteinGram'] as num? ?? 0).toDouble(),
+          fatGram: (value['fatGram'] as num? ?? 0).toDouble(),
+          carbohydrateGram: (value['carbohydrateGram'] as num? ?? 0).toDouble(),
+          fiberGram: (value['fiberGram'] as num? ?? 0).toDouble(),
+          potassiumMg: (value['potassiumMg'] as num? ?? 0).toDouble(),
           tag: 'Tersimpan',
         );
         return FoodLogItem(
@@ -2729,8 +3067,19 @@ extension FoodLogCollectionSummary on Iterable<FoodLogDraft> {
   int get totalCalories => fold(0, (total, log) => total + log.totalCalories);
   double get totalSaltGram =>
       fold(0, (total, log) => total + log.totalSaltGram);
+  double get totalSodiumMg =>
+      fold(0, (total, log) => total + log.totalSodiumMg);
   double get totalSugarGram =>
       fold(0, (total, log) => total + log.totalSugarGram);
+  double get totalProteinGram =>
+      fold(0, (total, log) => total + log.totalProteinGram);
+  double get totalFatGram => fold(0, (total, log) => total + log.totalFatGram);
+  double get totalCarbohydrateGram =>
+      fold(0, (total, log) => total + log.totalCarbohydrateGram);
+  double get totalFiberGram =>
+      fold(0, (total, log) => total + log.totalFiberGram);
+  double get totalPotassiumMg =>
+      fold(0, (total, log) => total + log.totalPotassiumMg);
 }
 
 DateTime _parseFoodLogDate(Map<String, dynamic> json) {
@@ -2739,11 +3088,6 @@ DateTime _parseFoodLogDate(Map<String, dynamic> json) {
   final logDate = DateTime.tryParse(json['logDate']?.toString() ?? '');
   if (logDate != null) return logDate;
   return DateTime.now();
-}
-
-String _dateKey(DateTime date) {
-  final normalized = DateUtils.dateOnly(date);
-  return normalized.toIso8601String().substring(0, 10);
 }
 
 List<FoodLogDraft> _logsForToday(List<FoodLogDraft> logs) {
@@ -2781,26 +3125,24 @@ List<FoodItem> _deduplicateFoods(List<FoodItem> foods) {
   return result;
 }
 
-double _metricRawValue(Iterable<FoodLogDraft> logs, IntakeMetric metric) {
+double _metricRawValue(
+  Iterable<FoodLogDraft> logs,
+  IntakeMetric metric,
+  NutritionTargets targets,
+) {
   return switch (metric) {
     IntakeMetric.calories => logs.totalCalories.toDouble(),
-    IntakeMetric.salt => logs.totalSaltGram,
+    IntakeMetric.salt => logs.totalSodiumMg,
     IntakeMetric.sugar => logs.totalSugarGram,
-    IntakeMetric.nutrition => logs.isEmpty
-        ? 0
-        : logs
-            .map((log) => _mealCategory(log.mealTitle))
-            .toSet()
-            .length
-            .toDouble(),
+    IntakeMetric.nutrition => _nutritionCompleteness(logs, targets) * 4,
   };
 }
 
-double _metricDailyTarget(IntakeMetric metric) {
+double _metricDailyTarget(IntakeMetric metric, NutritionTargets targets) {
   return switch (metric) {
-    IntakeMetric.calories => 1800,
-    IntakeMetric.salt => 2,
-    IntakeMetric.sugar => 25,
+    IntakeMetric.calories => targets.calories.toDouble(),
+    IntakeMetric.salt => targets.sodiumMg,
+    IntakeMetric.sugar => targets.sugarGram,
     IntakeMetric.nutrition => 4,
   };
 }
@@ -2808,6 +3150,7 @@ double _metricDailyTarget(IntakeMetric metric) {
 IntakeTrendData _buildIntakeTrend(
   List<FoodLogDraft> logs,
   IntakeMetric metric, {
+  required NutritionTargets targets,
   required bool isWeekly,
 }) {
   if (!isWeekly) {
@@ -2823,7 +3166,8 @@ IntakeTrendData _buildIntakeTrend(
       values: meals.map((meal) {
         final mealLogs =
             todayLogs.where((log) => _mealCategory(log.mealTitle) == meal.$2);
-        return (_metricRawValue(mealLogs, metric) / _metricDailyTarget(metric))
+        return (_metricRawValue(mealLogs, metric, targets) /
+                _metricDailyTarget(metric, targets))
             .clamp(0.0, 1.0)
             .toDouble();
       }).toList(),
@@ -2839,11 +3183,94 @@ IntakeTrendData _buildIntakeTrend(
       final date = start.add(Duration(days: index));
       final dayLogs =
           logs.where((log) => DateUtils.isSameDay(log.recordedDate, date));
-      return (_metricRawValue(dayLogs, metric) / _metricDailyTarget(metric))
+      return (_metricRawValue(dayLogs, metric, targets) /
+              _metricDailyTarget(metric, targets))
           .clamp(0.0, 1.0)
           .toDouble();
     }),
   );
+}
+
+double _nutritionCompleteness(
+  Iterable<FoodLogDraft> logs,
+  NutritionTargets targets, {
+  int days = 1,
+}) {
+  final safeDays = math.max(1, days);
+  final protein = (logs.totalProteinGram / (targets.proteinGram * safeDays))
+      .clamp(0.0, 1.0);
+  final carbohydrate =
+      (logs.totalCarbohydrateGram / (targets.carbohydrateGram * safeDays))
+          .clamp(0.0, 1.0);
+  final fat =
+      (logs.totalFatGram / (targets.fatGram * safeDays)).clamp(0.0, 1.0);
+  final fiber =
+      (logs.totalFiberGram / (targets.fiberGram * safeDays)).clamp(0.0, 1.0);
+  final potassium = (logs.totalPotassiumMg / (targets.potassiumMg * safeDays))
+      .clamp(0.0, 1.0);
+  return ((protein + carbohydrate + fat + fiber + potassium) / 5).toDouble();
+}
+
+({String title, String message}) _dailyNutritionStatus(
+  Iterable<FoodLogDraft> logs,
+  NutritionTargets targets,
+) {
+  final sodiumOk = logs.totalSodiumMg <= targets.sodiumMg;
+  final calorieRatio = logs.totalCalories / targets.calories;
+  final potassiumRatio = logs.totalPotassiumMg / targets.potassiumMg;
+
+  if (sodiumOk &&
+      calorieRatio >= .9 &&
+      calorieRatio <= 1.1 &&
+      potassiumRatio >= .8) {
+    return (
+      title: 'Sangat Baik',
+      message: 'Natrium aman, kalori seimbang, dan kalium cukup.',
+    );
+  }
+  if (sodiumOk &&
+      calorieRatio >= .7 &&
+      calorieRatio < .9 &&
+      potassiumRatio >= .6) {
+    return (
+      title: 'Cukup',
+      message:
+          'Natrium aman, tetapi kalori atau kalium masih bisa ditingkatkan.',
+    );
+  }
+  return (
+    title: 'Perlu Perbaikan',
+    message:
+        'Prioritaskan natrium aman, cukup kalium, dan kalori tidak terlalu rendah.',
+  );
+}
+
+List<String> _nutritionNotes(
+  Iterable<FoodLogDraft> logs,
+  NutritionTargets targets,
+) {
+  if (logs.isEmpty) {
+    return [
+      'Catat makanan hari ini agar protein, karbohidrat, lemak, serat, dan kalium bisa dihitung.',
+      'Utamakan menu rendah garam dengan sayur dan buah lokal.',
+    ];
+  }
+
+  final status = _dailyNutritionStatus(logs, targets);
+  final notes = <String>[status.message];
+  if (logs.totalPotassiumMg < targets.potassiumMg * .6) {
+    notes.add(
+        'Kalium rendah; tambahkan pisang, bayam, alpukat, atau kentang rebus.');
+  }
+  if (logs.totalFiberGram < targets.fiberGram * .6) {
+    notes.add(
+        'Serat rendah; tambahkan sayur dan buah pada makan siang atau malam.');
+  }
+  if (logs.totalProteinGram < targets.proteinGram * .6) {
+    notes.add(
+        'Protein rendah; pilih ikan segar, tahu, tempe, atau telur rebus.');
+  }
+  return notes.take(3).toList();
 }
 
 class IntakeTrendData {
@@ -2864,7 +3291,13 @@ class FoodLogItem {
 
   int get calories => (food.calories * portion).round();
   double get saltGram => food.saltGram * portion;
+  double get sodiumMg => food.saltGram * 400 * portion;
   double get sugarGram => food.sugarGram * portion;
+  double get proteinGram => food.proteinGram * portion;
+  double get fatGram => food.fatGram * portion;
+  double get carbohydrateGram => food.carbohydrateGram * portion;
+  double get fiberGram => food.fiberGram * portion;
+  double get potassiumMg => food.potassiumMg * portion;
 }
 
 class FoodPhotoDetectionResult {
@@ -4513,17 +4946,45 @@ class RecommendationData {
     required this.title,
     required this.description,
     required this.mealCategory,
+    required this.items,
   });
 
   final String title;
   final String description;
   final String mealCategory;
+  final List<RecommendationItemData> items;
 
   factory RecommendationData.fromBackend(Map<String, dynamic> json) {
+    final rawItems = json['items'];
     return RecommendationData(
       title: json['title']?.toString() ?? 'Rekomendasi',
       description: json['description']?.toString() ?? '',
       mealCategory: json['mealCategory']?.toString() ?? 'semua waktu makan',
+      items: rawItems is List
+          ? rawItems
+              .whereType<Map<String, dynamic>>()
+              .map(RecommendationItemData.fromBackend)
+              .toList()
+          : const [],
+    );
+  }
+}
+
+class RecommendationItemData {
+  const RecommendationItemData({
+    required this.label,
+    required this.value,
+  });
+
+  final String label;
+  final String value;
+
+  factory RecommendationItemData.fromBackend(Map<String, dynamic> json) {
+    final label = json['label']?.toString() ?? 'Detail';
+    final value = json['value']?.toString();
+    return RecommendationItemData(
+      label: label,
+      value: value ?? '',
     );
   }
 }
@@ -4580,6 +5041,10 @@ class RecipeData {
     required this.sugarGram,
     required this.ingredients,
     required this.steps,
+    required this.mealCategories,
+    this.cycleDay,
+    this.cycleMeal,
+    this.servingTime,
   });
 
   final String title;
@@ -4592,6 +5057,10 @@ class RecipeData {
   final double sugarGram;
   final List<String> ingredients;
   final List<String> steps;
+  final List<String> mealCategories;
+  final int? cycleDay;
+  final String? cycleMeal;
+  final String? servingTime;
 
   factory RecipeData.fromBackend(Map<String, dynamic> json) {
     final tags = (json['tags'] as List<dynamic>? ?? [])
@@ -4615,6 +5084,10 @@ class RecipeData {
       steps: (json['instructions'] as List<dynamic>? ?? [])
           .map((item) => item.toString())
           .toList(),
+      mealCategories: categories,
+      cycleDay: (json['cycleDay'] as num?)?.round(),
+      cycleMeal: json['cycleMeal']?.toString(),
+      servingTime: json['servingTime']?.toString(),
     );
   }
 }
@@ -4915,7 +5388,6 @@ class RecipeLibraryPage extends StatefulWidget {
 class _RecipeLibraryPageState extends State<RecipeLibraryPage> {
   static const _favoritesKey = 'sididi_recipe_favorites';
   String _query = '';
-  String _filter = 'Semua';
   final Set<String> _favorites = {};
 
   @override
@@ -4944,116 +5416,240 @@ class _RecipeLibraryPageState extends State<RecipeLibraryPage> {
 
   @override
   Widget build(BuildContext context) {
-    final recipes = widget.recipes.where((recipe) {
-      final matchesQuery =
-          recipe.title.toLowerCase().contains(_query.toLowerCase());
-      final matchesFilter = _filter == 'Semua' || recipe.tag == _filter;
-      return matchesQuery && matchesFilter;
-    }).toList();
+    final cycleDays = _cycleDays(widget.recipes);
+    final tabs = ['Semua', for (final day in cycleDays) 'Hari $day'];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Cari Resep')),
-      body: AppBackground(
-        child: ListView(
-          padding: const EdgeInsets.all(18),
-          children: [
-            TextField(
-              key: const Key('recipe-search-field'),
-              onChanged: (value) => setState(() => _query = value),
-              decoration: const InputDecoration(
-                labelText: 'Cari menu',
-                prefixIcon: Icon(Icons.search),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 7,
-              children: [
-                for (final filter in [
-                  'Semua',
-                  'Aman',
-                  'Rendah garam',
-                  'Tinggi serat',
-                ])
-                  ChoiceChip(
-                    label: Text(filter),
-                    selected: _filter == filter,
-                    onSelected: (_) => setState(() => _filter = filter),
+      appBar: AppBar(title: const Text('Rekomendasi harian')),
+      body: DefaultTabController(
+        length: tabs.length,
+        child: AppBackground(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 14, 18, 10),
+                child: TextField(
+                  key: const Key('recipe-search-field'),
+                  onChanged: (value) => setState(() => _query = value),
+                  decoration: const InputDecoration(
+                    labelText: 'Cari menu',
+                    prefixIcon: Icon(Icons.search),
                   ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            if (recipes.isEmpty)
-              const Center(child: Text('Resep tidak ditemukan'))
-            else
-              for (final recipe in recipes) ...[
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: _softCardDecoration(radius: 18),
-                  child: Row(
+                ),
+              ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TabBar(
+                  isScrollable: true,
+                  tabAlignment: TabAlignment.start,
+                  labelColor: const Color(0xFF005447),
+                  unselectedLabelColor: const Color(0xFF66726D),
+                  indicatorColor: const Color(0xFF00A884),
+                  indicatorWeight: 3,
+                  labelStyle: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 13,
+                  ),
+                  tabs: [for (final label in tabs) Tab(text: label)],
+                ),
+              ),
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    _RecipeTabList(
+                      recipes: _filteredRecipes(widget.recipes),
+                      favorites: _favorites,
+                      onToggleFavorite: _toggleFavorite,
+                    ),
+                    for (final day in cycleDays)
+                      _RecipeTabList(
+                        recipes: _filteredRecipes(
+                          widget.recipes
+                              .where((recipe) => recipe.cycleDay == day)
+                              .toList(),
+                        ),
+                        favorites: _favorites,
+                        onToggleFavorite: _toggleFavorite,
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<int> _cycleDays(List<RecipeData> recipes) {
+    final days = recipes
+        .map((recipe) => recipe.cycleDay)
+        .whereType<int>()
+        .toSet()
+        .toList()
+      ..sort();
+    return days;
+  }
+
+  List<RecipeData> _filteredRecipes(List<RecipeData> source) {
+    final query = _query.trim().toLowerCase();
+    final recipes = source.where((recipe) {
+      if (query.isEmpty) return true;
+      final searchable = [
+        recipe.title,
+        recipe.note,
+        recipe.tag,
+        recipe.cycleMeal ?? '',
+        recipe.servingTime ?? '',
+        ...recipe.ingredients,
+      ].join(' ').toLowerCase();
+      return searchable.contains(query);
+    }).toList()
+      ..sort(_compareRecipe);
+    return recipes;
+  }
+
+  int _compareRecipe(RecipeData left, RecipeData right) {
+    final dayCompare = (left.cycleDay ?? 99).compareTo(right.cycleDay ?? 99);
+    if (dayCompare != 0) return dayCompare;
+
+    final mealCompare = _mealOrder(left.mealCategories)
+        .compareTo(_mealOrder(right.mealCategories));
+    if (mealCompare != 0) return mealCompare;
+
+    final timeCompare =
+        (left.servingTime ?? '').compareTo(right.servingTime ?? '');
+    if (timeCompare != 0) return timeCompare;
+
+    return left.title.compareTo(right.title);
+  }
+
+  int _mealOrder(List<String> categories) {
+    final category = categories.firstOrNull ?? '';
+    return switch (category) {
+      'sarapan' => 0,
+      'makan_siang' => 2,
+      'makan_malam' => 3,
+      'camilan' => 1,
+      _ => 4,
+    };
+  }
+}
+
+class _RecipeTabList extends StatelessWidget {
+  const _RecipeTabList({
+    required this.recipes,
+    required this.favorites,
+    required this.onToggleFavorite,
+  });
+
+  final List<RecipeData> recipes;
+  final Set<String> favorites;
+  final ValueChanged<String> onToggleFavorite;
+
+  @override
+  Widget build(BuildContext context) {
+    if (recipes.isEmpty) {
+      return const Center(child: Text('Resep tidak ditemukan'));
+    }
+
+    return ListView.separated(
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 26),
+      physics: const BouncingScrollPhysics(),
+      itemCount: recipes.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 8),
+      itemBuilder: (context, index) {
+        final recipe = recipes[index];
+        return Container(
+          padding: const EdgeInsets.all(10),
+          decoration: _softCardDecoration(radius: 18),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Image.network(
+                  recipe.imageUrl,
+                  width: 82,
+                  height: 78,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const RecipeImageFallback(),
+                ),
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: InkWell(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => RecipeDetailPage(recipe: recipe),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(14),
-                        child: Image.network(
-                          recipe.imageUrl,
-                          width: 82,
-                          height: 72,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) =>
-                              const RecipeImageFallback(),
+                      Text(
+                        _recipeScheduleLabel(recipe),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Color(0xFF00846F),
+                          fontSize: 10,
+                          fontWeight: FontWeight.w900,
                         ),
                       ),
-                      const SizedBox(width: 11),
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) => RecipeDetailPage(recipe: recipe),
-                            ),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                recipe.title,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w900,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${recipe.calories} kkal · ${recipe.saltGram}g garam',
-                                style: const TextStyle(
-                                  color: Color(0xFF66726D),
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                      const SizedBox(height: 4),
+                      Text(
+                        recipe.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontWeight: FontWeight.w900),
                       ),
-                      IconButton(
-                        tooltip: 'Favorit',
-                        onPressed: () => _toggleFavorite(recipe.title),
-                        icon: Icon(
-                          _favorites.contains(recipe.title)
-                              ? Icons.favorite
-                              : Icons.favorite_border,
-                          color: const Color(0xFFC94B56),
+                      const SizedBox(height: 4),
+                      Text(
+                        _recipeNutritionLabel(recipe),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Color(0xFF66726D),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 8),
-              ],
-          ],
-        ),
-      ),
+              ),
+              IconButton(
+                tooltip: 'Favorit',
+                onPressed: () => onToggleFavorite(recipe.title),
+                icon: Icon(
+                  favorites.contains(recipe.title)
+                      ? Icons.favorite
+                      : Icons.favorite_border,
+                  color: const Color(0xFFC94B56),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
+  }
+
+  String _recipeScheduleLabel(RecipeData recipe) {
+    final parts = [
+      if (recipe.cycleDay != null) 'Hari ${recipe.cycleDay}',
+      recipe.cycleMeal ?? recipe.day,
+      if ((recipe.servingTime ?? '').isNotEmpty) recipe.servingTime!,
+    ];
+    return parts.where((part) => part.trim().isNotEmpty).join(' · ');
+  }
+
+  String _recipeNutritionLabel(RecipeData recipe) {
+    if (recipe.calories == 0 && recipe.saltGram == 0 && recipe.sugarGram == 0) {
+      final count = recipe.ingredients.length;
+      return '$count komponen menu';
+    }
+    return '${recipe.calories} kkal · ${recipe.saltGram}g garam';
   }
 }
 
@@ -6667,21 +7263,47 @@ class _SettingsPanelState extends State<SettingsPanel> {
       context: context,
       initialTime: _reminderTime,
     );
-    if (time != null) {
+    if (time == null || !mounted) {
+      return;
+    }
+
+    try {
+      final scheduled =
+          await NotificationService.instance.scheduleDailyReminder(
+        hour: time.hour,
+        minute: time.minute,
+      );
+      if (!mounted) return;
+
+      if (!scheduled) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Izin notifikasi diperlukan untuk mengaktifkan pengingat.',
+            ),
+          ),
+        );
+        return;
+      }
+
       final preferences = await SharedPreferences.getInstance();
       await Future.wait([
         preferences.setBool(_reminderEnabledKey, true),
         preferences.setInt(_reminderHourKey, time.hour),
         preferences.setInt(_reminderMinuteKey, time.minute),
-        NotificationService.instance.scheduleDailyReminder(
-          hour: time.hour,
-          minute: time.minute,
-        ),
       ]);
+      if (!mounted) return;
       setState(() {
         _reminderEnabled = true;
         _reminderTime = time;
       });
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Pengingat belum berhasil diaktifkan. Coba lagi.'),
+        ),
+      );
     }
   }
 

@@ -73,10 +73,28 @@ Fields:
 | caloriesKcal | number | yes | Kalori per porsi standar. |
 | sodiumMg | number | yes | Natrium per porsi standar. |
 | sugarGram | number | yes | Gula per porsi standar. |
+| sourceCode | string/null | no | Kode bahan dari sumber komposisi pangan, jika berasal dari seed Excel. |
+| sourceName | string/null | no | Nama sumber data komposisi pangan. |
+| sourceCategory | string/null | no | Kelompok bahan asli dari tabel komposisi pangan. |
+| waterGram | number/null | no | Air per 100 gram BDD. |
+| proteinGram | number/null | no | Protein per 100 gram BDD. |
+| fatGram | number/null | no | Lemak per 100 gram BDD. |
+| carbohydrateGram | number/null | no | Karbohidrat per 100 gram BDD. |
+| fiberGram | number/null | no | Serat per 100 gram BDD. |
+| ashGram | number/null | no | Abu per 100 gram BDD. |
+| calciumMg | number/null | no | Kalsium per 100 gram BDD. |
+| phosphorusMg | number/null | no | Fosfor per 100 gram BDD. |
+| ironMg | number/null | no | Besi per 100 gram BDD. |
+| potassiumMg | number/null | no | Kalium per 100 gram BDD. |
+| copperMg | number/null | no | Tembaga per 100 gram BDD. |
 | isActive | boolean | yes | Master data aktif/nonaktif. |
 | createdBy | string/null | no | UID admin pembuat. |
 | createdAt | timestamp | yes | Waktu dokumen dibuat. |
 | updatedAt | timestamp | yes | Waktu dokumen terakhir diubah. |
+
+Catatan seed Excel: `seed-food-composition.json` berasal dari `resep/Tabel komposisi pangan.xlsx`.
+Karena tabel sumber tidak memiliki kolom gula sederhana, `sugarGram` diisi `0` dan kolom
+karbohidrat disimpan sebagai `carbohydrateGram`.
 
 Index awal:
 
@@ -228,6 +246,10 @@ Fields:
 | caloriesKcal | number | yes | Estimasi kalori per porsi. |
 | sodiumMg | number | yes | Estimasi natrium per porsi. |
 | sugarGram | number | yes | Estimasi gula per porsi. |
+| cycleDay | number/null | no | Hari ke-1 sampai ke-8 jika berasal dari siklus menu Excel. |
+| cycleMeal | string/null | no | Label waktu makan dari siklus menu Excel. |
+| servingTime | string/null | no | Jam penyajian dari siklus menu Excel. |
+| sourceName | string/null | no | Nama file sumber seed jika berasal dari Excel. |
 | isActive | boolean | yes | Soft delete/publish state. |
 | createdBy | string | yes | UID admin pembuat. |
 | updatedBy | string/null | no | UID admin terakhir yang mengubah. |
@@ -264,6 +286,9 @@ Fields:
 | createdBy | string/null | no | UID admin pembuat. |
 | createdAt | timestamp | yes | Waktu dokumen dibuat. |
 | updatedAt | timestamp | yes | Waktu dokumen terakhir diubah. |
+
+Catatan seed: `npm run seed:resep` menambahkan rekomendasi menu hipertensi 7 hari
+dari `resep/Tambahan Menu 7 hari.docx`.
 
 Index awal:
 

@@ -1,5 +1,6 @@
 const { successResponse, errorResponse } = require('../DTO/response/apiResponse');
 const { daysInclusive, inRange, parseRange } = require('../helper/dateRange');
+const { paginate } = require('../helper/pagination');
 const researchRepo = require('../repo/research.repo');
 const userRepo = require('../repo/user.repo');
 
@@ -144,7 +145,12 @@ async function activityLogs(req, res) {
       createdAt: timestampValue(item.createdAt),
     })),
   ].sort((left, right) => right.date.localeCompare(left.date));
-  return successResponse(res, 'Berhasil mengambil log aktivitas', { range, activities });
+  const paged = paginate(activities, req.query, { defaultLimit: 25, maxLimit: 100 });
+  return successResponse(res, 'Berhasil mengambil log aktivitas', {
+    range,
+    activities: paged.data,
+    pagination: paged.pagination,
+  });
 }
 
 function csvCell(value) {

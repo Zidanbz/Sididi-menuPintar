@@ -8,7 +8,7 @@ node_modules/
 build/
 
 # Next.js
-.next/
+.next
 out/
 
 # Logs
@@ -28,5 +28,6 @@ serviceAccountKey.json
 
 # OS/editor
 .DS_Store
+._*
 .idea/
 .vscode/
