@@ -111,6 +111,11 @@ export type Recipe = {
   caloriesKcal: number;
   sodiumMg: number;
   sugarGram: number;
+  cycleDay?: number;
+  cycleMeal?: string;
+  servingTime?: string;
+  sourceName?: string;
+  sourceReferences?: string[];
   isActive?: boolean;
 };
 
@@ -145,6 +150,22 @@ export type ContentData = {
 export type ContentKind = keyof ContentData;
 export type ContentRecord = ContentData[ContentKind][number];
 export type DateRange = { startDate?: string; endDate?: string };
+export type Pagination = {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+  hasNextPage?: boolean;
+  hasPreviousPage?: boolean;
+};
+export type Paginated<T> = {
+  items: T[];
+  pagination: Pagination;
+};
+export type ContentPageData = {
+  data: ContentData;
+  pagination: Record<ContentKind, Pagination>;
+};
 
 async function request<T>(
   path: string,
@@ -176,6 +197,15 @@ function query(values: Record<string, string | undefined>) {
   return result ? `?${result}` : '';
 }
 
+function pagination(data: { pagination?: Pagination }, fallbackTotal: number, limit: number): Pagination {
+  return data.pagination ?? {
+    page: 1,
+    limit,
+    total: fallbackTotal,
+    totalPages: Math.max(1, Math.ceil(fallbackTotal / limit)),
+  };
+}
+
 export async function loginBackend(token: string) {
   const data = await request<{ user: UserProfile }>('/auth/login', { method: 'POST' }, token);
   return data.user;
@@ -186,13 +216,16 @@ export async function getAdminSummary(token: string) {
   return data.summary;
 }
 
-export async function getRespondents(token: string, search = '', status = '') {
-  const data = await request<{ respondents: Respondent[] }>(
-    `/admin/respondents${query({ limit: '100', search, status })}`,
+export async function getRespondents(token: string, search = '', status = '', page = 1, limit = 10): Promise<Paginated<Respondent>> {
+  const data = await request<{ respondents: Respondent[]; pagination?: Pagination }>(
+    `/admin/respondents${query({ page: String(page), limit: String(limit), search, status })}`,
     {},
     token,
   );
-  return data.respondents;
+  return {
+    items: data.respondents,
+    pagination: pagination(data, data.respondents.length, limit),
+  };
 }
 
 export async function getRespondentDetail(token: string, uid: string) {
@@ -229,27 +262,15 @@ export async function recalculateCompliance(token: string, range: DateRange = {}
   );
 }
 
-export async function getActivities(token: string, range: DateRange = {}) {
-  const data = await request<{ activities: Activity[] }>(
-    `/admin/activities${query(range)}`,
+export async function getActivities(token: string, range: DateRange = {}, page = 1, limit = 10): Promise<Paginated<Activity>> {
+  const data = await request<{ activities: Activity[]; pagination?: Pagination }>(
+    `/admin/activities${query({ ...range, page: String(page), limit: String(limit) })}`,
     {},
     token,
   );
-  return data.activities;
-}
-
-export async function getContent(): Promise<ContentData> {
-  const [foods, recommendations, educations, recipes] = await Promise.all([
-    request<{ foods: Food[] }>('/foods'),
-    request<{ recommendations: Recommendation[] }>('/recommendations'),
-    request<{ educations: Education[] }>('/educations'),
-    request<{ recipes: Recipe[] }>('/recipes'),
-  ]);
   return {
-    foods: foods.foods,
-    recommendations: recommendations.recommendations,
-    educations: educations.educations,
-    recipes: recipes.recipes,
+    items: data.activities,
+    pagination: pagination(data, data.activities.length, limit),
   };
 }
 
@@ -259,6 +280,48 @@ const contentPaths: Record<ContentKind, string> = {
   recommendations: '/recommendations',
   educations: '/educations',
 };
+
+export async function getContent(limit = 10): Promise<ContentPageData> {
+  const [foods, recommendations, educations, recipes] = await Promise.all([
+    getContentPage('foods', { page: 1, limit }),
+    getContentPage('recommendations', { page: 1, limit }),
+    getContentPage('educations', { page: 1, limit }),
+    getContentPage('recipes', { page: 1, limit }),
+  ]);
+  return {
+    data: {
+      foods: foods.items as Food[],
+      recommendations: recommendations.items as Recommendation[],
+      educations: educations.items as Education[],
+      recipes: recipes.items as Recipe[],
+    },
+    pagination: {
+      foods: foods.pagination,
+      recommendations: recommendations.pagination,
+      educations: educations.pagination,
+      recipes: recipes.pagination,
+    },
+  };
+}
+
+export async function getContentPage(
+  kind: ContentKind,
+  {
+    page = 1,
+    limit = 10,
+    search = '',
+    filter = '',
+  }: { page?: number; limit?: number; search?: string; filter?: string } = {},
+): Promise<Paginated<ContentRecord>> {
+  const data = await request<Record<ContentKind, ContentRecord[]> & { pagination?: Pagination }>(
+    `${contentPaths[kind]}${query({ page: String(page), limit: String(limit), search, filter })}`,
+  );
+  const items = data[kind] ?? [];
+  return {
+    items,
+    pagination: pagination(data, items.length, limit),
+  };
+}
 
 export async function saveContent(
   token: string,

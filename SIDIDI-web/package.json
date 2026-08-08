@@ -4,9 +4,12 @@
   "private": true,
   "description": "Web dashboard penelitian SIDIDI.",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "cache:prepare": "node tools/prepare-next-cache.mjs",
+    "predev": "npm run cache:prepare",
+    "dev": "node tools/run-next.mjs dev",
+    "prebuild": "npm run cache:prepare",
+    "build": "node tools/run-next.mjs build",
+    "start": "node tools/run-next.mjs start",
     "lint": "eslint ."
   },
   "dependencies": {

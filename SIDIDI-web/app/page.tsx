@@ -33,6 +33,7 @@ import {
   YAxis,
 } from 'recharts';
 import { ContentManager } from '@/components/admin/ContentManager';
+import { PaginationControls } from '@/components/admin/PaginationControls';
 import { auth } from '@/services/firebase';
 import {
   downloadExport,
@@ -49,6 +50,7 @@ import {
   type AdminSummary,
   type ContentData,
   type DateRange,
+  type Pagination,
   type Respondent,
   type RespondentDetail,
   type Statistics,
@@ -64,6 +66,7 @@ const navigation: Array<{ id: View; label: string; icon: typeof LayoutDashboard 
   { id: 'content', label: 'Konten', icon: BookOpen },
 ];
 const emptyContent: ContentData = { foods: [], recipes: [], recommendations: [], educations: [] };
+const emptyPagination: Pagination = { page: 1, limit: 10, total: 0, totalPages: 1 };
 
 export default function AdminPage() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -144,9 +147,17 @@ function AdminWorkspace({ profile, token }: { profile: UserProfile; token: strin
   const [menuOpen, setMenuOpen] = useState(false);
   const [summary, setSummary] = useState<AdminSummary | null>(null);
   const [respondents, setRespondents] = useState<Respondent[]>([]);
+  const [respondentsPagination, setRespondentsPagination] = useState<Pagination>(emptyPagination);
   const [statistics, setStatistics] = useState<Statistics | null>(null);
   const [activities, setActivities] = useState<ActivityItem[]>([]);
+  const [activitiesPagination, setActivitiesPagination] = useState<Pagination>(emptyPagination);
   const [content, setContent] = useState<ContentData>(emptyContent);
+  const [contentPagination, setContentPagination] = useState<Record<keyof ContentData, Pagination>>({
+    foods: emptyPagination,
+    recipes: emptyPagination,
+    recommendations: emptyPagination,
+    educations: emptyPagination,
+  });
   const [range, setRange] = useState<DateRange>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -158,14 +169,18 @@ function AdminWorkspace({ profile, token }: { profile: UserProfile; token: strin
       const [nextSummary, nextRespondents, nextStatistics, nextActivities, nextContent] = await Promise.all([
         getAdminSummary(token), getRespondents(token), getStatistics(token, range), getActivities(token, range), getContent(),
       ]);
-      setSummary(nextSummary); setRespondents(nextRespondents); setStatistics(nextStatistics);
-      setActivities(nextActivities); setContent(nextContent);
+      setSummary(nextSummary); setRespondents(nextRespondents.items); setRespondentsPagination(nextRespondents.pagination); setStatistics(nextStatistics);
+      setActivities(nextActivities.items); setActivitiesPagination(nextActivities.pagination); setContent(nextContent.data); setContentPagination(nextContent.pagination);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Gagal memuat dashboard.');
     } finally { setLoading(false); }
   }, [range, token]);
 
-  const reloadContent = useCallback(async () => { setContent(await getContent()); }, []);
+  const reloadContent = useCallback(async () => {
+    const nextContent = await getContent();
+    setContent(nextContent.data);
+    setContentPagination(nextContent.pagination);
+  }, []);
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { load(); }, [load]);
 
@@ -198,10 +213,10 @@ function AdminWorkspace({ profile, token }: { profile: UserProfile; token: strin
       {message && <div className="success-banner">{message}</div>}
       {loading ? <FullLoader label="Memuat data penelitian..." compact /> : <div className="view-content">
         {view === 'overview' && <Overview summary={summary} statistics={statistics} activities={activities} onNavigate={setView} />}
-        {view === 'respondents' && <RespondentsView token={token} initial={respondents} onChanged={load} />}
+        {view === 'respondents' && <RespondentsView token={token} initial={respondents} initialPagination={respondentsPagination} onChanged={load} />}
         {view === 'statistics' && <StatisticsView statistics={statistics} range={range} setRange={setRange} onCalculate={calculate} />}
-        {view === 'activities' && <ActivitiesView activities={activities} range={range} setRange={setRange} />}
-        {view === 'content' && <ContentManager token={token} initial={content} onReload={reloadContent} />}
+        {view === 'activities' && <ActivitiesView token={token} activities={activities} initialPagination={activitiesPagination} range={range} setRange={setRange} />}
+        {view === 'content' && <ContentManager token={token} initial={content} initialPagination={contentPagination} onReload={reloadContent} />}
       </div>}
     </section>
   </main>;
@@ -223,17 +238,22 @@ function Overview({ summary, statistics, activities, onNavigate }: { summary: Ad
   </>;
 }
 
-function RespondentsView({ token, initial, onChanged }: { token: string; initial: Respondent[]; onChanged: () => Promise<void> }) {
+function RespondentsView({ token, initial, initialPagination, onChanged }: { token: string; initial: Respondent[]; initialPagination: Pagination; onChanged: () => Promise<void> }) {
   const [items, setItems] = useState(initial);
+  const [pagination, setPagination] = useState(initialPagination);
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
   const [detail, setDetail] = useState<RespondentDetail | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  async function filter(nextSearch = search, nextStatus = status) {
+  async function filter(nextSearch = search, nextStatus = status, nextPage = 1, nextLimit = pagination.limit) {
     setLoading(true); setError('');
-    try { setItems(await getRespondents(token, nextSearch, nextStatus)); }
+    try {
+      const result = await getRespondents(token, nextSearch, nextStatus, nextPage, nextLimit);
+      setItems(result.items);
+      setPagination(result.pagination);
+    }
     catch (reason) { setError(reason instanceof Error ? reason.message : 'Gagal memuat responden.'); }
     finally { setLoading(false); }
   }
@@ -248,14 +268,14 @@ function RespondentsView({ token, initial, onChanged }: { token: string; initial
     setLoading(true);
     try {
       await updateUserAccess(token, item.uid, { isActive: !item.isActive });
-      await filter(); await onChanged();
+      await filter(search, status, pagination.page, pagination.limit); await onChanged();
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Gagal mengubah status.'); }
     finally { setLoading(false); }
   }
   return <>
     <section className="panel table-panel">
       <div className="table-toolbar">
-        <div><h2>Daftar responden</h2><p>{items.length} responden ditemukan</p></div>
+        <div><h2>Daftar responden</h2><p>{pagination.total} responden ditemukan</p></div>
         <div className="filter-row">
           <label className="search-box"><Search size={17} /><input placeholder="Cari nama atau email" value={search} onChange={(e) => { setSearch(e.target.value); filter(e.target.value, status); }} /></label>
           <select value={status} onChange={(e) => { setStatus(e.target.value); filter(search, e.target.value); }}><option value="">Semua status</option><option value="active">Aktif</option><option value="inactive">Nonaktif</option></select>
@@ -263,6 +283,15 @@ function RespondentsView({ token, initial, onChanged }: { token: string; initial
       </div>
       {error && <p className="table-error">{error}</p>}
       <div className="table-wrap"><table><thead><tr><th>Responden</th><th>Baseline</th><th>Tekanan awal</th><th>Status</th><th>Aksi</th></tr></thead><tbody>{items.map((item) => <tr key={item.uid}><td><strong>{item.fullName}</strong><span>{item.email}</span></td><td>{item.baselineCompleted ? 'Lengkap' : 'Belum lengkap'}</td><td>{item.baselineSystolic ?? '-'} / {item.baselineDiastolic ?? '-'}</td><td><Status active={item.isActive} /></td><td><div className="row-actions"><button className="icon-button" onClick={() => toggle(item)} aria-label="Ubah status" title={item.isActive ? 'Nonaktifkan akun' : 'Aktifkan akun'}>{item.isActive ? <UserX size={16} /> : <UserCheck size={16} />}</button><button className="icon-button" onClick={() => open(item.uid)} aria-label="Lihat detail" title="Lihat detail"><ChevronRight size={18} /></button></div></td></tr>)}</tbody></table></div>
+      {!items.length && <EmptyState text="Tidak ada responden yang cocok." />}
+      <PaginationControls
+        total={pagination.total}
+        page={pagination.page}
+        pageSize={pagination.limit}
+        itemLabel="responden"
+        onPageChange={(nextPage) => filter(search, status, nextPage, pagination.limit)}
+        onPageSizeChange={(nextPageSize) => filter(search, status, 1, nextPageSize)}
+      />
     </section>
     {loading && <div className="modal-backdrop"><div className="modal loading-modal"><LoaderCircle className="spin" /> Memproses responden...</div></div>}
     {detail && <RespondentModal detail={detail} onClose={() => setDetail(null)} />}
@@ -317,8 +346,28 @@ function StatisticsView({ statistics, range, setRange, onCalculate }: { statisti
   return <><DateFilter range={range} setRange={setRange} action={onCalculate} /><div className="stats-layout"><section className="panel"><PanelHeader title="Statistik penelitian" note="Mengikuti periode yang dipilih" /><div className="stat-blocks">{values.map(([label,value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div></section><section className="panel"><PanelHeader title="Volume pencatatan" note="Jumlah input berdasarkan kategori" /><div className="bar-list">{counts.map((item) => <div key={item.name}><span>{item.name}</span><div className="progress"><i style={{ width: `${Math.min(item.value * 5,100)}%` }} /></div><strong>{item.value}</strong></div>)}</div></section></div></>;
 }
 
-function ActivitiesView({ activities, range, setRange }: { activities: ActivityItem[]; range: DateRange; setRange: (range: DateRange) => void }) {
-  return <><DateFilter range={range} setRange={setRange} /><section className="panel"><PanelHeader title="Log aktivitas responden" note="Makanan, tekanan darah, dan berat badan" /><ActivityList items={activities} /></section></>;
+function ActivitiesView({ token, activities, initialPagination, range, setRange }: { token: string; activities: ActivityItem[]; initialPagination: Pagination; range: DateRange; setRange: (range: DateRange) => void }) {
+  const [items, setItems] = useState(activities);
+  const [pagination, setPagination] = useState(initialPagination);
+  const [loading, setLoading] = useState(false);
+
+  async function loadActivities(nextRange = range, nextPage = 1, nextLimit = pagination.limit) {
+    setLoading(true);
+    try {
+      const result = await getActivities(token, nextRange, nextPage, nextLimit);
+      setItems(result.items);
+      setPagination(result.pagination);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function updateRange(nextRange: DateRange) {
+    setRange(nextRange);
+    loadActivities(nextRange, 1, pagination.limit);
+  }
+
+  return <><DateFilter range={range} setRange={updateRange} /><section className="panel"><PanelHeader title="Log aktivitas responden" note={loading ? 'Memuat aktivitas...' : 'Makanan, tekanan darah, dan berat badan'} /><ActivityList items={items} /><PaginationControls total={pagination.total} page={pagination.page} pageSize={pagination.limit} itemLabel="aktivitas" onPageChange={(nextPage) => loadActivities(range, nextPage, pagination.limit)} onPageSizeChange={(nextPageSize) => loadActivities(range, 1, nextPageSize)} /></section></>;
 }
 
 function DateFilter({ range, setRange, action }: { range: DateRange; setRange: (range: DateRange) => void; action?: () => void }) {
